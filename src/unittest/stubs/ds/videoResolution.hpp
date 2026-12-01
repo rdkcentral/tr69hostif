@@ -67,7 +67,7 @@ class VideoResolution : public DSConstant {
 
 public:
 
-	static const VideoResolution & getInstance(int id) {}
+	static const VideoResolution & getInstance(int id) { static const VideoResolution instance(id, "", 0, 0, 0, 0, false); return instance; }
 	static const VideoResolution & getInstance(const std::string &name, bool isIgnoreEdid=false);
 
 
