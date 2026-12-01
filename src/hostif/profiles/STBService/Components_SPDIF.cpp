@@ -118,7 +118,7 @@ void hostIf_STBServiceSPDIF::closeAllInstances()
 
         GList* current = tmp_list;
 
-        while(tmp_list)
+        while(current)
         {
             hostIf_STBServiceSPDIF* pDev = (hostIf_STBServiceSPDIF *)current->data;
             current = current->next;
