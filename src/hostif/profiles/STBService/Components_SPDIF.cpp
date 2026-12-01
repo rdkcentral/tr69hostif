@@ -60,7 +60,7 @@ hostIf_STBServiceSPDIF* hostIf_STBServiceSPDIF::getInstance(int dev_id)
 
     if(ifHash)
     {
-        pRet = (hostIf_STBServiceSPDIF *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_STBServiceSPDIF *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -72,7 +72,7 @@ hostIf_STBServiceSPDIF* hostIf_STBServiceSPDIF::getInstance(int dev_id)
         try
         {
             pRet = new hostIf_STBServiceSPDIF(dev_id, device::Host::getInstance().getAudioOutputPort(std::string("SPDIF").append(int_to_string(dev_id-1))));
-            g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+            g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
         }
         catch (const device::IllegalArgumentException &e)
         {
@@ -105,7 +105,7 @@ void hostIf_STBServiceSPDIF::closeInstance(hostIf_STBServiceSPDIF *pDev)
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }
