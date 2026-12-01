@@ -1323,7 +1323,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_FirstUseDate(HOSTIF_MsgData_t * stM
 
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen(buffer);
-    strncpy(stMsgData->paramValue, buffer, stMsgData->paramLen +1);
+    strncpy(stMsgData->paramValue, buffer, sizeof(stMsgData->paramValue) - 1);
     return OK;
 }
 
