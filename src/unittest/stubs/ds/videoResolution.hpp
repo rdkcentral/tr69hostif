@@ -74,6 +74,8 @@ public:
 	VideoResolution(const int id, const std::string &name,
 					int resolutionId, int ratioid, int ssModeId,
 					int frameRateId, bool interlacedId, bool enabled = true)
+		: _pixelResolutionId(resolutionId), _aspectRatioId(ratioid), _stereoScopicModeId(ssModeId),
+		  _frameRateId(frameRateId), _interlaced(interlacedId), _enabled(enabled)
 	{	
 	}
 	virtual ~VideoResolution() {}
