@@ -667,7 +667,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SoftwareVersion(HOSTIF_MsgData_t * 
         bCalledSoftwareVersion = true;
         strncpy(backupSoftwareVersion,version,_BUF_LEN_16 );
         stMsgData->paramLen = strlen(version);
-        strncpy(stMsgData->paramValue,version, stMsgData->paramLen);
+        strncpy(stMsgData->paramValue,version, sizeof(stMsgData->paramValue) - 1);
         stMsgData->paramtype = hostIf_StringType;
     }
     catch (const std::exception &e) {
