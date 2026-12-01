@@ -2905,9 +2905,9 @@ int hostIf_DeviceInfo::get_PartnerId_From_Script( string& current_PartnerId )
 
             return NOK;
         }
+        const std::string key = "Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId=";
         while (std::getline(bstrapFile, bsline)) 
         {
-            const std::string key = "Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId=";
             if (bsline.find(key) == 0)  // Checks if the line starts with the full key
             {
                 partnerId = bsline.substr(key.length());  // Extracts the value after the key
