@@ -79,7 +79,7 @@ public:
     static Host& getInstance(void){ static Host instance; return instance; };
 
     List<VideoOutputPort> getVideoOutputPorts();
-    List<AudioOutputPort> getAudioOutputPorts(){};
+    List<AudioOutputPort> getAudioOutputPorts(){ return List<AudioOutputPort>(); };
     List<VideoDevice> getVideoDevices()
     {
          List<VideoDevice> devices;
