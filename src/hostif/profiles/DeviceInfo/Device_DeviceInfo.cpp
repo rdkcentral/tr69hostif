@@ -1495,14 +1495,14 @@ string hostIf_DeviceInfo::getEstbIp()
 
         for (ifa = ifAddrStr; ifa != NULL; ifa = ifa->ifa_next)
         {
+            if (ifa->ifa_addr == NULL) continue;
+
             RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s():%d] if name : %s; family : %d %s \n", __FUNCTION__, __LINE__,
                     ifa->ifa_name,
                     ifa ->ifa_addr->sa_family,
                     (ifa ->ifa_addr->sa_family == AF_PACKET) ? " (AF_PACKET)" :
                     (ifa ->ifa_addr->sa_family == AF_INET) ?   " (AF_INET)" :
                     (ifa ->ifa_addr->sa_family == AF_INET6) ?  " (AF_INET6)" : "" );
-
-            if (ifa->ifa_addr == NULL) continue;
 
             if (ipv6Enabled)
             {
