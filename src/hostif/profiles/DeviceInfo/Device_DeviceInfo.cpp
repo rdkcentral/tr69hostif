@@ -3476,7 +3476,7 @@ int hostIf_DeviceInfo::get_ApparmorBlockListStatus(HOSTIF_MsgData_t * stMsgData)
         return 0;
     }
     else {
-        strncpy( stMsgData->paramValue,info_str,strlen(info_str)+1);
+        strncpy( stMsgData->paramValue,info_str,sizeof(stMsgData->paramValue) - 1);
     }
     return -1;
 }
