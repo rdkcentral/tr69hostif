@@ -6194,7 +6194,7 @@ int hostIf_DeviceInfo::get_X_RDK_FirmwareName(HOSTIF_MsgData_t * stMsgData)
 
         if(imagename[0] != '\0') {
             stMsgData->paramLen = strlen(imagename);
-            strncpy(stMsgData->paramValue,imagename, stMsgData->paramLen);
+            strncpy(stMsgData->paramValue,imagename, sizeof(stMsgData->paramValue) - 1);
         }
         stMsgData->paramtype = hostIf_StringType;
     }
