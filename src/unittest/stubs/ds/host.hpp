@@ -93,7 +93,7 @@ public:
          return vPort; 	 
     }
     VideoOutputPort &getVideoOutputPort(int id);
-    AudioOutputPort &getAudioOutputPort(const std::string &name){};
+    AudioOutputPort &getAudioOutputPort(const std::string &name){ static AudioOutputPort aPort(0); return aPort; };
     AudioOutputPort &getAudioOutputPort(int id){};
     void notifyPowerChange(const  int mode);
     float getCPUTemperature() { return 42.5f; };
