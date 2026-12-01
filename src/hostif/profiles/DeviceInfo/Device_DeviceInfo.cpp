@@ -3363,7 +3363,8 @@ int hostIf_DeviceInfo::set_xOpsReverseSshArgs(HOSTIF_MsgData_t *stMsgData)
         }
 
         reverseSSHArgs +=  ":22 " + parsedMap["user"] + "@";
-        if (parsedMap.count("stunnelport")) {
+        static const string stunnelPortKey("stunnelport");
+        if (parsedMap.count(stunnelPortKey)) {
             string localPort = to_string(findLocalPortAvailable());
             if (localPort == "-1") {
                 RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Reserved ports are not availale... \n",__FUNCTION__);
