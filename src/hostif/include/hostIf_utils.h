@@ -38,7 +38,7 @@
 #include <curl/curl.h>
 #include "cJSON.h"
 
-#define REBOOT_SCR "backgroundrun sh /rebootNow.sh -s hostIf_utils"
+#define REBOOT_SCR "backgroundrun sh /rebootNow.sh -s hostIf_utils -r hostifDeviceInfo_reboot -o \"reboot triggered through hostif\""
 #define SCR_PATH "/lib/rdk"
 #define NTP_FILE_NAME "/opt/persistent/firstNtpTime"
 #define FW_DWN_FILE_PATH "/opt/fwdnldstatus.txt"
