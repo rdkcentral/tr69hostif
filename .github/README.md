@@ -266,7 +266,7 @@ Device.Time=timeMgr
 PORT=10999
 
 [HOSTIF_CONFIG]
-REBOOT_SCR="/rebootNow.sh -s tr69hostIfReset"
+REBOOT_SCR="/rebootNow.sh -s tr69hostIfReset -r hostifDeviceInfo_reboot -o \"reboot triggered through hostif\""
 RDK_SCR_PATH=/lib/rdk
 NTP_FILE_NAME=/opt/persistent/firstNtpTime
 FW_DWN_FILE_PATH=/opt/fwdnldstatus.txt
