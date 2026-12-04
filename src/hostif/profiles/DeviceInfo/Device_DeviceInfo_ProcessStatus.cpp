@@ -49,7 +49,7 @@ hostIf_DeviceProcessStatusInterface* hostIf_DeviceProcessStatusInterface::getIns
 
     if(ifHash)
     {
-        pRet = (hostIf_DeviceProcessStatusInterface *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_DeviceProcessStatusInterface *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -64,7 +64,7 @@ hostIf_DeviceProcessStatusInterface* hostIf_DeviceProcessStatusInterface::getIns
         {
             RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Caught exception, not able create Ethernet Interface instance..\n");
         }
-        g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+        g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
     }
     return pRet;
 }
@@ -80,7 +80,7 @@ void hostIf_DeviceProcessStatusInterface::closeInstance(hostIf_DeviceProcessStat
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }

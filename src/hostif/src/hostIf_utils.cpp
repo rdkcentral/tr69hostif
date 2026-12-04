@@ -480,7 +480,12 @@ unsigned long get_system_manageble_ntp_time()
 
     if (NULL != s_time ) {
         epoch = mktime(&tm);
-        ret = (unsigned long)epoch;
+        if (epoch != (time_t)-1) {
+            ret = (unsigned long)epoch;
+        }
+        else {
+            RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] mktime() failed for NTP Date from \'%s\' file.\n ", __FUNCTION__, ntp_time_received_file);
+        }
     }
     else {
         RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Failed to parse NTP Date Format from \'%s\' file.\n ", __FUNCTION__, ntp_time_received_file);
@@ -524,7 +529,7 @@ size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string str
     return realsize;
 }
 
-string getJsonRPCData(std::string postData)
+string getJsonRPCData(const std::string& postData)
 {
     string response;
 	

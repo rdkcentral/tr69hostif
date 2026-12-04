@@ -157,7 +157,8 @@ static WAL_STATUS getParamAttributes(const char *pParameterName, AttrVal ***attr
 	    ERR_CHK(safec_rc);
 	}
 	/* Get Notification value for the parameter from hostif */
-        strncpy(Param.paramName,pParameterName,strlen(pParameterName)+1);
+        strncpy(Param.paramName,pParameterName,sizeof(Param.paramName) - 1);
+        Param.paramName[sizeof(Param.paramName) - 1] = '\0';
         Param.instanceNum = 0;
         Param.paramtype = hostIf_IntegerType;
 	get_AttribValues_tr69hostIf(&Param);

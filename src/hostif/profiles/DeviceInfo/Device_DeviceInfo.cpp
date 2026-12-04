@@ -247,7 +247,7 @@ hostIf_DeviceInfo* hostIf_DeviceInfo::getInstance(int dev_id)
 
     if(ifHash)
     {
-        pRet = (hostIf_DeviceInfo *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_DeviceInfo *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -262,7 +262,7 @@ hostIf_DeviceInfo* hostIf_DeviceInfo::getInstance(int dev_id)
         {
             RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Caught exception, not able create MoCA Interface instance..\n");
         }
-        g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+        g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
     }
     return pRet;
 }
@@ -278,7 +278,7 @@ void hostIf_DeviceInfo::closeInstance(hostIf_DeviceInfo *pDev)
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }
@@ -667,7 +667,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SoftwareVersion(HOSTIF_MsgData_t * 
         bCalledSoftwareVersion = true;
         strncpy(backupSoftwareVersion,version,_BUF_LEN_16 );
         stMsgData->paramLen = strlen(version);
-        strncpy(stMsgData->paramValue,version, stMsgData->paramLen);
+        strncpy(stMsgData->paramValue,version, sizeof(stMsgData->paramValue) - 1);
         stMsgData->paramtype = hostIf_StringType;
     }
     catch (const std::exception &e) {
@@ -1323,7 +1323,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_FirstUseDate(HOSTIF_MsgData_t * stM
 
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen(buffer);
-    strncpy(stMsgData->paramValue, buffer, stMsgData->paramLen +1);
+    strncpy(stMsgData->paramValue, buffer, sizeof(stMsgData->paramValue) - 1);
     return OK;
 }
 
@@ -1495,14 +1495,14 @@ string hostIf_DeviceInfo::getEstbIp()
 
         for (ifa = ifAddrStr; ifa != NULL; ifa = ifa->ifa_next)
         {
+            if (ifa->ifa_addr == NULL) continue;
+
             RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s():%d] if name : %s; family : %d %s \n", __FUNCTION__, __LINE__,
                     ifa->ifa_name,
                     ifa ->ifa_addr->sa_family,
                     (ifa ->ifa_addr->sa_family == AF_PACKET) ? " (AF_PACKET)" :
                     (ifa ->ifa_addr->sa_family == AF_INET) ?   " (AF_INET)" :
                     (ifa ->ifa_addr->sa_family == AF_INET6) ?  " (AF_INET6)" : "" );
-
-            if (ifa->ifa_addr == NULL) continue;
 
             if (ipv6Enabled)
             {
@@ -2905,9 +2905,9 @@ int hostIf_DeviceInfo::get_PartnerId_From_Script( string& current_PartnerId )
 
             return NOK;
         }
+        const std::string key = "Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId=";
         while (std::getline(bstrapFile, bsline)) 
         {
-            const std::string key = "Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId=";
             if (bsline.find(key) == 0)  // Checks if the line starts with the full key
             {
                 partnerId = bsline.substr(key.length());  // Extracts the value after the key
@@ -3363,7 +3363,8 @@ int hostIf_DeviceInfo::set_xOpsReverseSshArgs(HOSTIF_MsgData_t *stMsgData)
         }
 
         reverseSSHArgs +=  ":22 " + parsedMap["user"] + "@";
-        if (parsedMap.count("stunnelport")) {
+        static const string stunnelPortKey("stunnelport");
+        if (parsedMap.count(stunnelPortKey)) {
             string localPort = to_string(findLocalPortAvailable());
             if (localPort == "-1") {
                 RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Reserved ports are not availale... \n",__FUNCTION__);
@@ -3475,7 +3476,7 @@ int hostIf_DeviceInfo::get_ApparmorBlockListStatus(HOSTIF_MsgData_t * stMsgData)
         return 0;
     }
     else {
-        strncpy( stMsgData->paramValue,info_str,strlen(info_str)+1);
+        strncpy( stMsgData->paramValue,info_str,sizeof(stMsgData->paramValue) - 1);
     }
     return -1;
 }
@@ -6193,7 +6194,7 @@ int hostIf_DeviceInfo::get_X_RDK_FirmwareName(HOSTIF_MsgData_t * stMsgData)
 
         if(imagename[0] != '\0') {
             stMsgData->paramLen = strlen(imagename);
-            strncpy(stMsgData->paramValue,imagename, stMsgData->paramLen);
+            strncpy(stMsgData->paramValue,imagename, sizeof(stMsgData->paramValue) - 1);
         }
         stMsgData->paramtype = hostIf_StringType;
     }

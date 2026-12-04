@@ -353,8 +353,10 @@ static void get_parodus_url(char *parodus_url, char *client_url)
                     cUrl = cJSON_GetObjectItem(webpa_cfg,"ParodusClientURL");
                     if((NULL != pUrl && NULL != cUrl) && (NULL != pUrl->valuestring && NULL != pUrl->valuestring))
                     {
-                        strncpy(parodus_url,pUrl->valuestring,strlen(pUrl->valuestring));
-                        strncpy(client_url,cUrl->valuestring,strlen(pUrl->valuestring));
+                        strncpy(parodus_url,pUrl->valuestring,URL_SIZE - 1);
+                        parodus_url[URL_SIZE - 1] = '\0';
+                        strncpy(client_url,cUrl->valuestring,URL_SIZE - 1);
+                        client_url[URL_SIZE - 1] = '\0';
                         getStatus = 1;
                     }
                  }

@@ -81,7 +81,7 @@ hostIf_IP* hostIf_IP::getInstance(int dev_id)
 
     if(ifHash)
     {
-        pRet = (hostIf_IP *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_IP *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -96,7 +96,7 @@ hostIf_IP* hostIf_IP::getInstance(int dev_id)
         {
             RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Caught exception, not able create MoCA Interface instance..\n");
         }
-        g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+        g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
     }
     return pRet;
 }
@@ -112,7 +112,7 @@ void hostIf_IP::closeInstance(hostIf_IP *pDev)
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }

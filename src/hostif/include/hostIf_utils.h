@@ -176,7 +176,7 @@ unsigned long get_device_manageble_time();
 * This function makes jsonrpc call and returns the result.
 * @return A string contiaining the jsonrpc call result.
 */
-string getJsonRPCData(std::string postData);
+string getJsonRPCData(const std::string& postData);
 
 /**
  * Invoke a Thunder JSON-RPC method and return the complete response payload.

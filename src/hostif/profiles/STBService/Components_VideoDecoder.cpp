@@ -57,7 +57,7 @@ hostIf_STBServiceVideoDecoder* hostIf_STBServiceVideoDecoder::getInstance(int de
 
     if(ifHash)
     {
-        pRet = (hostIf_STBServiceVideoDecoder *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_STBServiceVideoDecoder *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -72,7 +72,7 @@ hostIf_STBServiceVideoDecoder* hostIf_STBServiceVideoDecoder::getInstance(int de
         {
             RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Caught exception, not able create STB service Video Interface instance..\n");
         }
-        g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+        g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
     }
     return pRet;
 }
@@ -88,7 +88,7 @@ void hostIf_STBServiceVideoDecoder::closeInstance(hostIf_STBServiceVideoDecoder 
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }

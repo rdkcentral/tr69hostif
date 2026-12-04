@@ -70,7 +70,7 @@ hostIf_STBServiceAudioInterface* hostIf_STBServiceAudioInterface::getInstance(in
 
     if(ifHash)
     {
-        pRet = (hostIf_STBServiceAudioInterface *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_STBServiceAudioInterface *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d]: dev_id=[%d];\n", __FILE__, __FUNCTION__, __LINE__, dev_id);
     }
     else
@@ -84,7 +84,7 @@ hostIf_STBServiceAudioInterface* hostIf_STBServiceAudioInterface::getInstance(in
         {
             device::List<device::AudioOutputPort> aPorts = device::Host::getInstance().getAudioOutputPorts();
             pRet = new hostIf_STBServiceAudioInterface(dev_id, aPorts.at(dev_id-1));
-            g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+            g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
             RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d]: AudioLevel[%d]=%f\n", __FILE__, __FUNCTION__, __LINE__, dev_id, pRet->aPort.getLevel());
         }
         catch (const device::IllegalArgumentException &e)
@@ -118,7 +118,7 @@ void hostIf_STBServiceAudioInterface::closeInstance(hostIf_STBServiceAudioInterf
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }
