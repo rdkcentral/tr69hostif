@@ -22,6 +22,31 @@
 export top_srcdir=`pwd`
 RESULT_DIR="/tmp/l2_test_report"
 mkdir -p "$RESULT_DIR"
+COV_DIR="/tmp/l2_coverage"
+mkdir -p "$COV_DIR"
+
+export TR69HOSTIF_COVERAGE_MODE=1
+
+stop_tr69hostif() {
+    daemon_pids=$(pidof tr69hostif) || return 0
+    for daemon_pid in $daemon_pids; do
+        if ! kill -TERM "$daemon_pid"; then
+            echo "ERROR: Failed to stop tr69hostif PID $daemon_pid" >&2
+            return 1
+        fi
+    done
+
+    shutdown_wait=0
+    while pidof tr69hostif >/dev/null; do
+        if [ "$shutdown_wait" -ge 60 ]; then
+            echo "ERROR: tr69hostif did not stop within 60 seconds; coverage may be incomplete" >&2
+            return 1
+        fi
+        sleep 1
+        shutdown_wait=$((shutdown_wait + 1))
+    done
+    return 0
+}
 
 apt-get update && apt-get install -y iproute2
 
@@ -65,10 +90,10 @@ touch /opt/secure/RFC/tr181localstore.ini
 touch /opt/persistent/tr181localstore.ini
 touch /opt/secure/RFC/bootstrap.journal
 
-pid=`pidof tr69hostif`
-if [ ! -z "$pid" ]; then
-    kill -9 `pidof tr69hostif`
-fi
+stop_tr69hostif || exit 1
+
+# Zero counters before startup so old processes cannot overwrite the baseline.
+sh "$top_srcdir/test/l2_coverage.sh" init || exit 1
 
 /usr/local/bin/tr69hostif -c /etc/mgrlist.conf -p 10999 -s 11999 | tee /opt/logs/tr69hostIf.log.0 &
 
@@ -111,3 +136,14 @@ pytest --json-report --json-report-summary --json-report-file $RESULT_DIR/blueto
 pkill -f thunder-mock-server.js
 pytest --json-report --json-report-summary --json-report-file $RESULT_DIR/thunder_negative_edge.json test/functional-tests/tests/tr69hostif_thunder_negative_edge_cases.py
 
+# Tests can restart the daemon, so find its current PID rather than using $!.
+if pidof tr69hostif >/dev/null; then
+    stop_tr69hostif || exit 1
+else
+    # Negative-edge tests may terminate the daemon; report whatever counters were already flushed.
+    echo "WARNING: tr69hostif not running at end of tests; collecting coverage from previously flushed data" >&2
+    tail -n 50 /opt/logs/tr69hostIf.log.0 2>/dev/null
+fi
+
+# SIGTERM flushes gcov counters; wait for shutdown before reading them.
+sh "$top_srcdir/test/l2_coverage.sh" report
