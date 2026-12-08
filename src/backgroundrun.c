@@ -26,7 +26,7 @@
 #include <unistd.h>
 
 void usage() {
-	printf("usage:  background command args ...");
+	printf("usage:  background hhh command args ...");
 	exit(1);
 }
 
