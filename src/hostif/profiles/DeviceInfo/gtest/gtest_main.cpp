@@ -8259,6 +8259,11 @@ TEST(deviceInfoTest, get_X_RDK_FirmwareName_NulTerminatedInDirtyBuffer)
 /* Coverity CID 73268 (BUFFER_SIZE): FirstUseDate copy is bounded by the destination. */
 TEST(deviceTest, get_Device_DeviceInfo_FirstUseDate_NulTerminatedInDirtyBuffer)
 {
+    mkdir("/opt/persistent", 0755);
+    std::ofstream ntpFile(NTP_FILE_NAME);
+    ASSERT_TRUE(ntpFile.is_open());
+    ntpFile.close();
+
     hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
     ASSERT_NE(pIface, nullptr);
 
@@ -8267,11 +8272,10 @@ TEST(deviceTest, get_Device_DeviceInfo_FirstUseDate_NulTerminatedInDirtyBuffer)
     memset(msgData.paramValue, 'X', sizeof(msgData.paramValue));
     bool bChanged = false;
 
-    if (pIface->get_Device_DeviceInfo_FirstUseDate(&msgData, &bChanged) == OK)
-    {
-        ASSERT_NE(memchr(msgData.paramValue, '\0', sizeof(msgData.paramValue)), nullptr);
-        EXPECT_EQ(strlen(msgData.paramValue), (size_t)msgData.paramLen);
-    }
+    ASSERT_EQ(pIface->get_Device_DeviceInfo_FirstUseDate(&msgData, &bChanged), OK);
+    ASSERT_NE(memchr(msgData.paramValue, '\0', sizeof(msgData.paramValue)), nullptr);
+    EXPECT_EQ(strlen(msgData.paramValue), (size_t)msgData.paramLen);
+    EXPECT_GT(msgData.paramLen, 0);
 }
 
 /* Coverity CID 46624 (BUFFER_SIZE): ApparmorBlockListStatus fallback copy is bounded by the destination. */
