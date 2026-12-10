@@ -238,6 +238,21 @@ def test_DeviceInfo_X_RDK_FirmwareName_Get_Handler():
     assert RBUS_EXCEPTION_STRING not in rstdout
 
 
+@pytest.mark.run(order=437)
+def test_DeviceInfo_X_RDK_FirmwareName_Get_Value():
+    # Coverity CID 73311: the imagename copy into paramValue is bounded by the destination size.
+    # Exercise that copy end to end and check the exact value is returned with no trailing bytes.
+    DATA_ELEMENT_NAME = "Device.DeviceInfo.X_RDK_FirmwareName"
+    IMAGE_NAME = "L2_COVERITY_FIRMWARE_IMAGE"
+    run_shell_silent(f"echo 'imagename:{IMAGE_NAME}' >> /version.txt")
+    try:
+        rstdout = rbus_get_data(DATA_ELEMENT_NAME)
+        assert RBUS_EXCEPTION_STRING not in rstdout
+        assert rbus_get_value(DATA_ELEMENT_NAME) == IMAGE_NAME
+    finally:
+        run_shell_silent(f"sed -i '/^imagename:{IMAGE_NAME}$/d' /version.txt")
+
+
 @pytest.mark.run(order=246)
 def test_DeviceInfo_PreferredGatewayType_Get_Handler():
     DATA_ELEMENT_NAME = "Device.DeviceInfo.X_RDKCENTRAL-COM_PreferredGatewayType"
