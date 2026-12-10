@@ -662,6 +662,27 @@ TEST(palTest, getNotifySource) {
     EXPECT_EQ(0, 0);
 }
 
+/* Coverity CIDs 73303, 73291 (PW.CONVERSION_TO_POINTER_ADDS_BITS): manager IDs are stored in
+ * paramMgrhash with GINT_TO_POINTER() and read back with GPOINTER_TO_INT() in HostIf_GetMgr().
+ * Verify the round trip for entries from /etc/mgrlist.conf. */
+TEST(palTest, hostIf_initalize_ConfigManger_ManagerIdRoundTrip) {
+    strcpy(argList.confFile, "/etc/mgrlist.conf");
+    ASSERT_TRUE(hostIf_initalize_ConfigManger());
+    ASSERT_NE(paramMgrhash, nullptr);
+
+    gpointer deviceMgr = g_hash_table_lookup(paramMgrhash, "Device.DeviceInfo");
+    ASSERT_NE(deviceMgr, nullptr);
+    EXPECT_EQ(GPOINTER_TO_INT(deviceMgr), HOSTIF_DeviceMgr);
+
+    gpointer dsMgr = g_hash_table_lookup(paramMgrhash, "Device.Services.STBService");
+    ASSERT_NE(dsMgr, nullptr);
+    EXPECT_EQ(GPOINTER_TO_INT(dsMgr), HOSTIF_DSMgr);
+
+    gpointer timeMgr = g_hash_table_lookup(paramMgrhash, "Device.Time");
+    ASSERT_NE(timeMgr, nullptr);
+    EXPECT_EQ(GPOINTER_TO_INT(timeMgr), HOSTIF_TimeMgr);
+}
+
 TEST(palTest, setNotifyConfigurationFile) {
     setNotifyConfigurationFile(NULL);
     EXPECT_EQ(0, 0);
