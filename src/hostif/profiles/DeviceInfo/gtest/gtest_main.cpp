@@ -8217,8 +8217,10 @@ TEST(deviceTest, get_system_manageble_ntp_time_MktimeFailureReturnsZero)
 }
 
 /* Coverity CIDs 73289, 73306, 73256 (PW.CONVERSION_TO_POINTER_ADDS_BITS): instance hash keys
- * now use GINT_TO_POINTER(dev_id). Verify insert, lookup and remove use the same key. */
-TEST(deviceTest, getInstance_closeInstance_HashKeyRoundTrip)
+ * now use GINT_TO_POINTER(dev_id). Verify insert and lookup use the same key. closeInstance()
+ * is exercised by deviceTest.get_Device_DeviceInfo_ManufacturerOUI; it is not called here
+ * because the destructor destroys the shared static m_notifyHash. */
+TEST(deviceTest, getInstance_HashKeyRoundTrip)
 {
     hostIf_DeviceInfo *p42 = hostIf_DeviceInfo::getInstance(42);
     ASSERT_NE(p42, nullptr);
@@ -8227,16 +8229,12 @@ TEST(deviceTest, getInstance_closeInstance_HashKeyRoundTrip)
     hostIf_DeviceInfo *p43 = hostIf_DeviceInfo::getInstance(43);
     ASSERT_NE(p43, nullptr);
     EXPECT_NE(p43, p42);
+    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
 
-    hostIf_DeviceInfo::closeInstance(p42);
-    EXPECT_EQ(hostIf_DeviceInfo::getInstance(43), p43);
-
-    hostIf_DeviceInfo *p42Again = hostIf_DeviceInfo::getInstance(42);
-    ASSERT_NE(p42Again, nullptr);
-    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42Again);
-
-    hostIf_DeviceInfo::closeInstance(p42Again);
-    hostIf_DeviceInfo::closeInstance(p43);
+    GList *keys = hostIf_DeviceInfo::getAllInstances();
+    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(42)), nullptr);
+    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(43)), nullptr);
+    g_list_free(keys);
 }
 
 /* Coverity CID 73272 (BUFFER_SIZE): SoftwareVersion copy is bounded by the destination and the

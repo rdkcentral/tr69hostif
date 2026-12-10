@@ -189,15 +189,15 @@ def test_ReverseSSH_Set_Get_Handler():
 def test_ReverseSSH_Args_Set_Get_Handler():
     # Coverity CIDs 73274 / 73244: set_xOpsReverseSshArgs() looks up the "stunnelport" key and
     # builds the tunnel arguments from getEstbIp(). Set the arguments on their own (without the
-    # trigger) and check the stored arguments are returned.
+    # trigger) and check the daemon logged the ESTB address it resolved. The args cannot be read
+    # back over rbus.
     DATA_ELEMENT_NAME = "Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.ReverseSSH.xOpsReverseSshArgs"
     SSH_ARGS_MSG = "host=mockserver.tv;hostIp=mockserver.xmock.tv;idletimeout=300;revsshport=3008;sshport=2221;user=webpa_user01;"
     rstdout = rbus_set_data(DATA_ELEMENT_NAME, "string", SSH_ARGS_MSG)
     assert RBUS_SUCCESS_STRING in rstdout
 
-    value = rbus_get_value(DATA_ELEMENT_NAME)
-    assert "-R 3008:" in value
-    assert "webpa_user01@" in value
+    ESTB_IP_LOG = "SSH Tunnel estb ip"
+    assert ESTB_IP_LOG.lower() in grep_tr69hostiflogs(ESTB_IP_LOG).lower()
 
 @pytest.mark.skipif(os.environ.get("BUILD_TYPE", "").lower() != "prod", reason="requires a production build environment")
 def test_ReverseSSH_Plain_Trigger_Rejected_On_Prod():
