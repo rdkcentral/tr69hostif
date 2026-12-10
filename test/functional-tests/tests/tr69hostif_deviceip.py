@@ -186,6 +186,26 @@ def test_ReverseSSH_Set_Get_Handler():
     # Force reload config fetch from xconf
     assert RBUS_SUCCESS_STRING in rstdout
 
+def test_ReverseSSH_Args_Set_Get_Handler():
+    # Coverity CIDs 73274 / 73244: set_xOpsReverseSshArgs() looks up the "stunnelport" key and
+    # builds the tunnel arguments from getEstbIp(). Set the arguments on their own (without the
+    # trigger) and check the daemon logged the ESTB address it resolved. The args cannot be read
+    # back over rbus.
+    DATA_ELEMENT_NAME = "Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.ReverseSSH.xOpsReverseSshArgs"
+    SSH_ARGS_MSG = "host=mockserver.tv;hostIp=mockserver.xmock.tv;idletimeout=300;revsshport=3008;sshport=2221;user=webpa_user01;"
+    ESTB_IP_LOG = "SSH Tunnel estb ip"
+    log_offset = os.path.getsize(LOG_FILE) if os.path.exists(LOG_FILE) else 0
+
+    # Quote the payload: rbus_set_data() runs the command through a shell and ';' would split it.
+    rstdout = rbus_set_data(DATA_ELEMENT_NAME, "string", f"'{SSH_ARGS_MSG}'")
+    assert RBUS_SUCCESS_STRING in rstdout
+
+    sleep(1)
+    with open(LOG_FILE, 'r', encoding='utf-8', errors='ignore') as log:
+        log.seek(log_offset)
+        new_log = log.read()
+    assert ESTB_IP_LOG.lower() in new_log.lower()
+
 @pytest.mark.skipif(os.environ.get("BUILD_TYPE", "").lower() != "prod", reason="requires a production build environment")
 def test_ReverseSSH_Plain_Trigger_Rejected_On_Prod():
 

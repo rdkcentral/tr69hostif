@@ -112,3 +112,8 @@ Feature: Device Profile Parameter GET/SET Handlers (DeviceInfo, IP, Services, Re
   Scenario: SET ReverseSSH args
     When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.ReverseSSH.xOpsReverseSshArgs" to "host=mockserver.tv;hostIp=mockserver.xmock.tv;stunnelport=2009;idletimeout=300;revsshport=3008;sshport=2221;user=webpa_user01;" as string via rbus
     Then the rbus response should indicate success
+
+  Scenario: SET ReverseSSH args without the trigger
+    When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.ReverseSSH.xOpsReverseSshArgs" to "host=mockserver.tv;hostIp=mockserver.xmock.tv;idletimeout=300;revsshport=3008;sshport=2221;user=webpa_user01;" as string via rbus
+    Then the rbus response should indicate success
+    And the tr69hostif log should contain "SSH Tunnel estb ip"

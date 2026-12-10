@@ -26,6 +26,9 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <ifaddrs.h>
+#include <climits>
+#include <ctime>
 #include "hostIf_tr69ReqHandler.h"
 #include "dm_stubs.h"
 #include "hostIf_utils.h"
@@ -8121,6 +8124,176 @@ TEST(deviceTest, getEstbIp_WiFiEnabled)
     unsetenv("DEFAULT_ESTB_INTERFACE");
 }
 
+/* Coverity CID 73244 (REVERSE_INULL): getifaddrs() can return entries with a NULL ifa_addr
+ * (e.g. interfaces without an address). Inject one ahead of the real list and verify
+ * getEstbIp() skips it instead of dereferencing it. */
+static bool g_injectNullAddrIface = false;
+static struct ifaddrs g_nullAddrIface;
+
+extern "C" int __real_getifaddrs(struct ifaddrs **ifap);
+extern "C" void __real_freeifaddrs(struct ifaddrs *ifa);
+
+extern "C" int __wrap_getifaddrs(struct ifaddrs **ifap)
+{
+    int ret = __real_getifaddrs(ifap);
+    if (ret == 0 && g_injectNullAddrIface)
+    {
+        memset(&g_nullAddrIface, 0, sizeof(g_nullAddrIface));
+        g_nullAddrIface.ifa_name = (char *)"nulladdr0";
+        g_nullAddrIface.ifa_addr = NULL;
+        g_nullAddrIface.ifa_next = *ifap;
+        *ifap = &g_nullAddrIface;
+    }
+    return ret;
+}
+
+extern "C" void __wrap_freeifaddrs(struct ifaddrs *ifa)
+{
+    if (ifa == &g_nullAddrIface)
+    {
+        ifa = ifa->ifa_next;
+    }
+    __real_freeifaddrs(ifa);
+}
+
+/* getEstbIp() is private, so it is reached through set_xOpsReverseSshArgs(), which embeds the
+ * ESTB IP in the stored ssh arguments. */
+TEST(deviceInfoTest, set_xOpsReverseSshArgs_EstbIpSkipsInterfaceWithNullAddress)
+{
+    std::remove("/tmp/estb_ipv6");
+    std::remove("/tmp/wifi-on");
+    setenv("DEFAULT_ESTB_INTERFACE", "lo", 1);
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    HOSTIF_MsgData_t msgData;
+    memset(&msgData, 0, sizeof(msgData));
+    msgData.reqType = HOSTIF_SET;
+    strncpy(msgData.paramName, "Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.ReverseSSH.xOpsReverseSshArgs", TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    msgData.requestor = HOSTIF_SRC_WEBPA;
+    strncpy(msgData.paramValue, "idletimeout=60;revsshport=2222;user=testuser;host=example.com;hostIp=127.0.0.1;sshport=22;", TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    msgData.paramtype = hostIf_StringType;
+    msgData.paramLen = strlen(msgData.paramValue);
+
+    g_injectNullAddrIface = true;
+    int ret = pIface->set_xOpsReverseSshArgs(&msgData);
+    g_injectNullAddrIface = false;
+    EXPECT_EQ(ret, OK);
+
+    memset(&msgData, 0, sizeof(msgData));
+    msgData.reqType = HOSTIF_GET;
+    EXPECT_EQ(pIface->get_xOpsReverseSshArgs(&msgData), OK);
+    EXPECT_NE(strstr(msgData.paramValue, ":127.0.0.1:22 "), nullptr);
+
+    unsetenv("DEFAULT_ESTB_INTERFACE");
+}
+
+/* Coverity CID 73292 (INTEGER_OVERFLOW, hostIf_utils.cpp): when mktime() returns (time_t)-1,
+ * get_system_manageble_ntp_time() must return 0 instead of converting -1 to ULONG_MAX.
+ * 1969-12-31 23:59:59 UTC is the input for which mktime() returns -1. */
+TEST(deviceTest, get_system_manageble_ntp_time_MktimeFailureReturnsZero)
+{
+    const char *oldTz = getenv("TZ");
+    std::string savedTz = oldTz ? oldTz : "";
+    setenv("TZ", "UTC0", 1);
+    tzset();
+
+    write_on_file("/tmp/timeReceivedNTP", "Mon Aug 11 14:22:30 UTC 2025");
+    EXPECT_EQ(get_system_manageble_ntp_time(), 1754922150UL);
+
+    write_on_file("/tmp/timeReceivedNTP", "Wed Dec 31 23:59:59 UTC 1969");
+    unsigned long ret = get_system_manageble_ntp_time();
+    EXPECT_NE(ret, ULONG_MAX);
+    EXPECT_EQ(ret, 0UL);
+
+    write_on_file("/tmp/timeReceivedNTP", "Mon Aug 11 14:22:30 UTC 2025");
+    if (oldTz) {
+        setenv("TZ", savedTz.c_str(), 1);
+    } else {
+        unsetenv("TZ");
+    }
+    tzset();
+}
+
+/* Coverity CID 73272 (BUFFER_SIZE): SoftwareVersion copy is bounded by the destination and the
+ * result must be NUL-terminated even when paramValue was not zero-filled by the caller. */
+TEST(deviceTest, get_Device_DeviceInfo_SoftwareVersion_NulTerminatedInDirtyBuffer)
+{
+    std::ofstream ofs("/version.txt", std::ios::trunc | std::ios::out);
+    ASSERT_TRUE(ofs.is_open());
+    ofs << "VERSION=99.99.15.07" << std::endl;
+    ofs.close();
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    HOSTIF_MsgData_t msgData;
+    memset(&msgData, 0, sizeof(msgData));
+    memset(msgData.paramValue, 'X', sizeof(msgData.paramValue));
+    bool bChanged = false;
+
+    EXPECT_EQ(pIface->get_Device_DeviceInfo_SoftwareVersion(&msgData, &bChanged), OK);
+    EXPECT_STREQ(msgData.paramValue, "99.99.15.07");
+    EXPECT_EQ((size_t)msgData.paramLen, strlen("99.99.15.07"));
+}
+
+/* Coverity CID 73311 (BUFFER_SIZE): X_RDK_FirmwareName copy is bounded by the destination and the
+ * result must be NUL-terminated even when paramValue was not zero-filled by the caller. */
+TEST(deviceInfoTest, get_X_RDK_FirmwareName_NulTerminatedInDirtyBuffer)
+{
+    write_on_file("/version.txt", "imagename:L1_DIRTY_BUFFER_IMAGE");
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    HOSTIF_MsgData_t msgData;
+    memset(&msgData, 0, sizeof(msgData));
+    memset(msgData.paramValue, 'X', sizeof(msgData.paramValue));
+
+    EXPECT_EQ(pIface->get_X_RDK_FirmwareName(&msgData), OK);
+    EXPECT_STREQ(msgData.paramValue, "L1_DIRTY_BUFFER_IMAGE");
+    EXPECT_EQ((size_t)msgData.paramLen, strlen("L1_DIRTY_BUFFER_IMAGE"));
+}
+
+/* Coverity CID 73268 (BUFFER_SIZE): FirstUseDate copy is bounded by the destination. */
+TEST(deviceTest, get_Device_DeviceInfo_FirstUseDate_NulTerminatedInDirtyBuffer)
+{
+    mkdir("/opt/persistent", 0755);
+    std::ofstream ntpFile(NTP_FILE_NAME);
+    ASSERT_TRUE(ntpFile.is_open());
+    ntpFile.close();
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    HOSTIF_MsgData_t msgData;
+    memset(&msgData, 0, sizeof(msgData));
+    memset(msgData.paramValue, 'X', sizeof(msgData.paramValue));
+    bool bChanged = false;
+
+    ASSERT_EQ(pIface->get_Device_DeviceInfo_FirstUseDate(&msgData, &bChanged), OK);
+    ASSERT_NE(memchr(msgData.paramValue, '\0', sizeof(msgData.paramValue)), nullptr);
+    EXPECT_EQ(strlen(msgData.paramValue), (size_t)msgData.paramLen);
+    EXPECT_GT(msgData.paramLen, 0);
+}
+
+/* Coverity CID 46624 (BUFFER_SIZE): ApparmorBlockListStatus fallback copy is bounded by the destination. */
+TEST(deviceTest, get_ApparmorBlockListStatus_FallbackNulTerminatedInDirtyBuffer)
+{
+    std::remove("/opt/secure/Apparmor_blocklist");
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    HOSTIF_MsgData_t msgData;
+    memset(&msgData, 0, sizeof(msgData));
+    memset(msgData.paramValue, 'X', sizeof(msgData.paramValue));
+
+    EXPECT_EQ(pIface->get_ApparmorBlockListStatus(&msgData), -1);
+    EXPECT_STREQ(msgData.paramValue, "Apparmorblocklist is empty");
+}
+
 TEST(deviceTest, isRsshactive)
 {
     int instanceNumber = 0;
@@ -8695,6 +8868,28 @@ TEST(DeviceInfoRFCLogChrono, SetWithWrongTypeReturnsFailure)
     EXPECT_NE(rfcStore->setValue(&req), OK);
     // Handler should not create the enable file on wrong type
     EXPECT_FALSE(fileExists(TEST_LOGCHRONO_ENABLE_FILE));
+}
+
+/* Coverity CIDs 73289, 73306, 73256 (PW.CONVERSION_TO_POINTER_ADDS_BITS): instance hash keys
+ * now use GINT_TO_POINTER(dev_id). Verify insert and lookup use the same key. closeInstance()
+ * is exercised by deviceTest.get_Device_DeviceInfo_ManufacturerOUI; it is not called here
+ * because the destructor destroys the shared static m_notifyHash. Keep this test last in the file:
+ * a later closeAllInstances() would delete the extra instances and destroy that hash repeatedly. */
+TEST(deviceTest, getInstance_HashKeyRoundTrip)
+{
+    hostIf_DeviceInfo *p42 = hostIf_DeviceInfo::getInstance(42);
+    ASSERT_NE(p42, nullptr);
+    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
+
+    hostIf_DeviceInfo *p43 = hostIf_DeviceInfo::getInstance(43);
+    ASSERT_NE(p43, nullptr);
+    EXPECT_NE(p43, p42);
+    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
+
+    GList *keys = hostIf_DeviceInfo::getAllInstances();
+    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(42)), nullptr);
+    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(43)), nullptr);
+    g_list_free(keys);
 }
 
 GTEST_API_ int main(int argc, char *argv[]){

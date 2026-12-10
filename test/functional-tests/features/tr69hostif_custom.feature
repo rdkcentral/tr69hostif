@@ -115,3 +115,9 @@ Feature: Comcast/RDK Custom Parameter GET and SET via rbus
   Scenario: SET FirmwareDownloadNow trigger
     When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_FirmwareDownloadNow" to "true" as boolean via rbus
     Then the rbus response should indicate success
+
+  Scenario: GET Device.DeviceInfo.X_RDK_FirmwareName returns the imagename from /version.txt
+    Given "/version.txt" contains an "imagename:" entry
+    When I GET "Device.DeviceInfo.X_RDK_FirmwareName" via rbus
+    Then the rbus response should not contain an error
+    And the rbus value should be exactly the first imagename value in "/version.txt"
