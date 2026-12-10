@@ -8216,27 +8216,6 @@ TEST(deviceTest, get_system_manageble_ntp_time_MktimeFailureReturnsZero)
     tzset();
 }
 
-/* Coverity CIDs 73289, 73306, 73256 (PW.CONVERSION_TO_POINTER_ADDS_BITS): instance hash keys
- * now use GINT_TO_POINTER(dev_id). Verify insert and lookup use the same key. closeInstance()
- * is exercised by deviceTest.get_Device_DeviceInfo_ManufacturerOUI; it is not called here
- * because the destructor destroys the shared static m_notifyHash. */
-TEST(deviceTest, getInstance_HashKeyRoundTrip)
-{
-    hostIf_DeviceInfo *p42 = hostIf_DeviceInfo::getInstance(42);
-    ASSERT_NE(p42, nullptr);
-    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
-
-    hostIf_DeviceInfo *p43 = hostIf_DeviceInfo::getInstance(43);
-    ASSERT_NE(p43, nullptr);
-    EXPECT_NE(p43, p42);
-    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
-
-    GList *keys = hostIf_DeviceInfo::getAllInstances();
-    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(42)), nullptr);
-    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(43)), nullptr);
-    g_list_free(keys);
-}
-
 /* Coverity CID 73272 (BUFFER_SIZE): SoftwareVersion copy is bounded by the destination and the
  * result must be NUL-terminated even when paramValue was not zero-filled by the caller. */
 TEST(deviceTest, get_Device_DeviceInfo_SoftwareVersion_NulTerminatedInDirtyBuffer)
@@ -8885,6 +8864,28 @@ TEST(DeviceInfoRFCLogChrono, SetWithWrongTypeReturnsFailure)
     EXPECT_NE(rfcStore->setValue(&req), OK);
     // Handler should not create the enable file on wrong type
     EXPECT_FALSE(fileExists(TEST_LOGCHRONO_ENABLE_FILE));
+}
+
+/* Coverity CIDs 73289, 73306, 73256 (PW.CONVERSION_TO_POINTER_ADDS_BITS): instance hash keys
+ * now use GINT_TO_POINTER(dev_id). Verify insert and lookup use the same key. closeInstance()
+ * is exercised by deviceTest.get_Device_DeviceInfo_ManufacturerOUI; it is not called here
+ * because the destructor destroys the shared static m_notifyHash. Keep this test last in the file:
+ * a later closeAllInstances() would delete the extra instances and destroy that hash repeatedly. */
+TEST(deviceTest, getInstance_HashKeyRoundTrip)
+{
+    hostIf_DeviceInfo *p42 = hostIf_DeviceInfo::getInstance(42);
+    ASSERT_NE(p42, nullptr);
+    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
+
+    hostIf_DeviceInfo *p43 = hostIf_DeviceInfo::getInstance(43);
+    ASSERT_NE(p43, nullptr);
+    EXPECT_NE(p43, p42);
+    EXPECT_EQ(hostIf_DeviceInfo::getInstance(42), p42);
+
+    GList *keys = hostIf_DeviceInfo::getAllInstances();
+    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(42)), nullptr);
+    EXPECT_NE(g_list_find(keys, GINT_TO_POINTER(43)), nullptr);
+    g_list_free(keys);
 }
 
 GTEST_API_ int main(int argc, char *argv[]){
