@@ -117,8 +117,7 @@ Feature: Comcast/RDK Custom Parameter GET and SET via rbus
     Then the rbus response should indicate success
 
   Scenario: GET Device.DeviceInfo.X_RDK_FirmwareName returns the imagename from /version.txt
-    Given "/version.txt" contains the line "imagename:L2_COVERITY_FIRMWARE_IMAGE"
+    Given "/version.txt" contains an "imagename:" entry
     When I GET "Device.DeviceInfo.X_RDK_FirmwareName" via rbus
     Then the rbus response should not contain an error
-    And the rbus value should be exactly "L2_COVERITY_FIRMWARE_IMAGE"
-    And the "imagename:L2_COVERITY_FIRMWARE_IMAGE" line is removed from "/version.txt"
+    And the rbus value should be exactly the first imagename value in "/version.txt"
