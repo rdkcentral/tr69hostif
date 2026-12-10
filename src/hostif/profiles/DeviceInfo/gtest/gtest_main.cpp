@@ -27,6 +27,8 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <ifaddrs.h>
+#include <climits>
+#include <ctime>
 #include "hostIf_tr69ReqHandler.h"
 #include "dm_stubs.h"
 #include "hostIf_utils.h"
@@ -8154,7 +8156,9 @@ extern "C" void __wrap_freeifaddrs(struct ifaddrs *ifa)
     __real_freeifaddrs(ifa);
 }
 
-TEST(deviceTest, getEstbIp_SkipsInterfaceWithNullAddress)
+/* getEstbIp() is private, so it is reached through set_xOpsReverseSshArgs(), which embeds the
+ * ESTB IP in the stored ssh arguments. */
+TEST(deviceInfoTest, set_xOpsReverseSshArgs_EstbIpSkipsInterfaceWithNullAddress)
 {
     std::remove("/tmp/estb_ipv6");
     std::remove("/tmp/wifi-on");
@@ -8163,13 +8167,53 @@ TEST(deviceTest, getEstbIp_SkipsInterfaceWithNullAddress)
     hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
     ASSERT_NE(pIface, nullptr);
 
-    g_injectNullAddrIface = true;
-    std::string ip = pIface->getEstbIp();
-    g_injectNullAddrIface = false;
+    HOSTIF_MsgData_t msgData;
+    memset(&msgData, 0, sizeof(msgData));
+    msgData.reqType = HOSTIF_SET;
+    strncpy(msgData.paramName, "Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.ReverseSSH.xOpsReverseSshArgs", TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    msgData.requestor = HOSTIF_SRC_WEBPA;
+    strncpy(msgData.paramValue, "idletimeout=60;revsshport=2222;user=testuser;host=example.com;hostIp=127.0.0.1;sshport=22;", TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    msgData.paramtype = hostIf_StringType;
+    msgData.paramLen = strlen(msgData.paramValue);
 
-    EXPECT_STREQ(ip.c_str(), "127.0.0.1");
+    g_injectNullAddrIface = true;
+    int ret = pIface->set_xOpsReverseSshArgs(&msgData);
+    g_injectNullAddrIface = false;
+    EXPECT_EQ(ret, OK);
+
+    memset(&msgData, 0, sizeof(msgData));
+    msgData.reqType = HOSTIF_GET;
+    EXPECT_EQ(pIface->get_xOpsReverseSshArgs(&msgData), OK);
+    EXPECT_NE(strstr(msgData.paramValue, ":127.0.0.1:22 "), nullptr);
 
     unsetenv("DEFAULT_ESTB_INTERFACE");
+}
+
+/* Coverity CID 73292 (INTEGER_OVERFLOW, hostIf_utils.cpp): when mktime() returns (time_t)-1,
+ * get_system_manageble_ntp_time() must return 0 instead of converting -1 to ULONG_MAX.
+ * 1969-12-31 23:59:59 UTC is the input for which mktime() returns -1. */
+TEST(deviceTest, get_system_manageble_ntp_time_MktimeFailureReturnsZero)
+{
+    const char *oldTz = getenv("TZ");
+    std::string savedTz = oldTz ? oldTz : "";
+    setenv("TZ", "UTC0", 1);
+    tzset();
+
+    write_on_file("/tmp/timeReceivedNTP", "Mon Aug 11 14:22:30 UTC 2025");
+    EXPECT_EQ(get_system_manageble_ntp_time(), 1754922150UL);
+
+    write_on_file("/tmp/timeReceivedNTP", "Wed Dec 31 23:59:59 UTC 1969");
+    unsigned long ret = get_system_manageble_ntp_time();
+    EXPECT_NE(ret, ULONG_MAX);
+    EXPECT_EQ(ret, 0UL);
+
+    write_on_file("/tmp/timeReceivedNTP", "Mon Aug 11 14:22:30 UTC 2025");
+    if (oldTz) {
+        setenv("TZ", savedTz.c_str(), 1);
+    } else {
+        unsetenv("TZ");
+    }
+    tzset();
 }
 
 /* Coverity CIDs 73289, 73306, 73256 (PW.CONVERSION_TO_POINTER_ADDS_BITS): instance hash keys

@@ -258,29 +258,6 @@ TEST(srcTest, get_system_manageble_ntp_time) {
     EXPECT_EQ(ret, 1754922150);
 }
 
-/* Coverity CID 73292 (INTEGER_OVERFLOW): when mktime() returns (time_t)-1 the function must
- * return 0 instead of converting -1 to ULONG_MAX. 1969-12-31 23:59:59 UTC is the input for
- * which mktime() returns -1. */
-TEST(srcTest, get_system_manageble_ntp_time_MktimeFailureReturnsZero) {
-    const char *oldTz = getenv("TZ");
-    std::string savedTz = oldTz ? oldTz : "";
-    setenv("TZ", "UTC0", 1);
-    tzset();
-
-    write_on_file("/tmp/timeReceivedNTP", "Wed Dec 31 23:59:59 UTC 1969");
-    unsigned long ret = get_system_manageble_ntp_time();
-    EXPECT_NE(ret, ULONG_MAX);
-    EXPECT_EQ(ret, 0UL);
-
-    write_on_file("/tmp/timeReceivedNTP", "Mon Aug 11 14:22:30 UTC 2025");
-    if (oldTz) {
-        setenv("TZ", savedTz.c_str(), 1);
-    } else {
-        unsetenv("TZ");
-    }
-    tzset();
-}
-
 TEST(srcTest, get_device_manageble_time) {
     write_on_file("/tmp/webpa/start_time", "1754835750");
     unsigned long ret = get_device_manageble_time();
