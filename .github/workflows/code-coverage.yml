@@ -5,78 +5,41 @@ on:
     branches: [ develop, main ]
 
 jobs:
-  coverage:
-    name: L1 coverage (${{ matrix.target }})
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/rdkcentral/docker-rdk-ci:latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: baseline
-            ref: ${{ github.event.pull_request.base.sha }}
-          - target: candidate
-            ref: ${{ github.sha }}
-
-    steps:
-      - name: Checkout tr69hostif
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.ref }}
-          fetch-depth: 0
-
-      - name: Run unit tests with coverage flags enabled
-        run: sh run_ut.sh --enable-cov
-
-      - name: Upload LCOV data
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-${{ matrix.target }}
-          path: tr69hostif_coverage.info
-          if-no-files-found: error
-
-      - name: Calculate the code coverage summary
-        if: matrix.target == 'candidate'
-        run: |
-          lcov --list tr69hostif_coverage.info | grep "Lines\|Total" > /tmp/coverage_summary.txt
-
-      - name: Update the coverage report on the pull request
-        if: matrix.target == 'candidate'
-        uses: actions/github-script@v4
-        with:
-          script: |
-            const fs = require('fs');
-            const lcovResult = fs.readFileSync('/tmp/coverage_summary.txt', 'utf8');
-
-            await github.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: '## Code Coverage Summary\n\n```text\n' + lcovResult + '```'
-            });
-
-      - name: Generate the HTML report
-        if: matrix.target == 'candidate'
-        run: genhtml tr69hostif_coverage.info --output-directory /tmp/coverage_report
-
-      - name: Upload the HTML report
-        if: matrix.target == 'candidate'
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report
-          path: /tmp/coverage_report
-
   coverage-regression:
     name: L1 coverage regression check
     runs-on: ubuntu-latest
-    needs: coverage
+    env:
+      COVERAGE_IMAGE: ghcr.io/rdkcentral/docker-rdk-ci:latest
+
     steps:
-      - name: Checkout tr69hostif candidate
+      - name: Checkout baseline
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+
+      - name: Prepare coverage image
+        run: docker pull "$COVERAGE_IMAGE"
+
+      - name: Generate baseline coverage
+        run: |
+          docker run --rm --entrypoint /bin/sh \
+            -v "$GITHUB_WORKSPACE/baseline:/workspace" \
+            -w /workspace "$COVERAGE_IMAGE" \
+            -c 'sh run_ut.sh --enable-cov && test -s tr69hostif_coverage.info'
+
+      - name: Checkout candidate
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          path: tr69hostif
+          path: candidate
+
+      - name: Generate candidate coverage
+        run: |
+          docker run --rm --entrypoint /bin/sh \
+            -v "$GITHUB_WORKSPACE/candidate:/workspace" \
+            -w /workspace "$COVERAGE_IMAGE" \
+            -c 'sh run_ut.sh --enable-cov && test -s tr69hostif_coverage.info'
 
       - name: Checkout shared coverage validator
         uses: actions/checkout@v4
@@ -85,25 +48,37 @@ jobs:
           ref: feature/l1covtest
           path: coverage-tools
 
-      - name: Download baseline coverage
-        uses: actions/download-artifact@v4
-        with:
-          name: coverage-baseline
-          path: coverage-artifacts/baseline
-
-      - name: Download candidate coverage
-        uses: actions/download-artifact@v4
-        with:
-          name: coverage-candidate
-          path: coverage-artifacts/candidate
-
       - name: Check coverage does not regress
-        env:
-          PYTHONPATH: coverage-tools/scripts
         run: |
-          python3 -m unittest discover \
-            -s tr69hostif/scripts \
-            -p 'test_coverage_regression.py'
           python3 coverage-tools/scripts/check_coverage_regression.py \
-            coverage-artifacts/baseline/tr69hostif_coverage.info \
-            coverage-artifacts/candidate/tr69hostif_coverage.info
+            baseline/tr69hostif_coverage.info \
+            candidate/tr69hostif_coverage.info
+
+      - name: Generate the HTML report and summary
+        run: |
+          docker run --rm --entrypoint /bin/sh \
+            -v "$GITHUB_WORKSPACE/candidate:/workspace" \
+            -w /workspace "$COVERAGE_IMAGE" \
+            -c 'lcov --list tr69hostif_coverage.info > coverage_summary.txt &&
+                genhtml tr69hostif_coverage.info --output-directory coverage-report'
+
+      - name: Update the coverage report on the pull request
+        uses: actions/github-script@v4
+        with:
+          script: |
+            const fs = require('fs');
+            const lcovResult = fs.readFileSync('candidate/coverage_summary.txt', 'utf8');
+
+            await github.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '## Code Coverage Summary\n\n```text\n' + lcovResult + '```'
+            });
+
+      - name: Upload the HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: candidate/coverage-report
+          if-no-files-found: error
