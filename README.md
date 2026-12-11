@@ -277,7 +277,7 @@ Device.Time=timeMgr
 PORT=10999
 
 [HOSTIF_CONFIG]
-REBOOT_SCR="/rebootNow.sh -s tr69hostIfReset"
+REBOOT_SCR="/rebootNow.sh -s tr69hostIfReset -r Device_Reset -o \"Triggering Device Reset from tr181 parameter \""
 RDK_SCR_PATH=/lib/rdk
 NTP_FILE_NAME=/opt/persistent/firstNtpTime
 FW_DWN_FILE_PATH=/opt/fwdnldstatus.txt

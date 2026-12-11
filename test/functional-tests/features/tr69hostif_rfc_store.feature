@@ -47,3 +47,23 @@ Feature: RFC Variable Store Readback via HTTP interface
     And I GET RFC key "RFC_L2_READBACK" through HTTP
     Then the returned value should be "readback_value"
 
+   # LogChrono Enable flag handling
+
+  Scenario: LogChrono Enable true creates the flag file
+    Given the file "/opt/secure/RFC/enable_logchrono" does not exist
+    When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogChrono.Enable" to "true" as boolean via rbus
+    Then the rbus response should not contain an error
+    And the file "/opt/secure/RFC/enable_logchrono" should exist
+
+  Scenario: LogChrono Enable false removes the flag file
+    Given the file "/opt/secure/RFC/enable_logchrono" exists
+    When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogChrono.Enable" to "false" as boolean via rbus
+    Then the rbus response should not contain an error
+    And the file "/opt/secure/RFC/enable_logchrono" should not exist
+
+  Scenario: LogChrono Enable rejects a string value
+    Given the file "/opt/secure/RFC/enable_logchrono" does not exist
+    When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.LogChrono.Enable" to "true" as string via rbus
+    Then the rbus response should contain an error
+    And the file "/opt/secure/RFC/enable_logchrono" should not exist
+
