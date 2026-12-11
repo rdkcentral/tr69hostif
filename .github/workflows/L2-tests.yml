@@ -2,9 +2,9 @@ name: L2 Integration Tests for tr69hostif
 
 on:
   pull_request:
-    branches: [ feature/RDKEMW-28287 ]
+    branches: [ develop ]
   push:
-    branches: [ feature/RDKEMW-28287 ]
+    branches: [ develop ]
       
 permissions:
   contents: write
