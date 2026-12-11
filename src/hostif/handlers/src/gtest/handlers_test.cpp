@@ -20,6 +20,10 @@
 #include <iostream>
 #include <cstdio>
 #include <cerrno>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include "dm_stubs.h"
@@ -1550,6 +1554,46 @@ TEST(handlersTest, IPClientReqHandler_handleGetMsg) {
        int ret = reqHandler->handleGetMsg(&param);
        cout << "msgData.paramValue = " <<  param.paramValue <<std::endl;
        EXPECT_EQ(ret, OK);
+    }
+}
+
+void getIPIfcIDs(unsigned int *ifindexes);
+
+/* getIPIfcIDs() must return the index of every interface in /sys/class/net, in the
+ * name order of "ls /sys/class/net", and zeros after the last one. */
+TEST(handlersTest, IPClientReqHandler_getIPIfcIDsMatchesSysfs) {
+    std::vector<std::pair<std::string, unsigned int>> expected;
+    DIR *dir = opendir("/sys/class/net");
+    ASSERT_NE(dir, nullptr);
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != nullptr) {
+        if (entry->d_name[0] == '.')
+            continue;
+        std::string path = std::string("/sys/class/net/") + entry->d_name + "/ifindex";
+        FILE *fp = fopen(path.c_str(), "r");
+        if (fp == nullptr) {
+            ADD_FAILURE() << "cannot open " << path;
+            continue;
+        }
+        unsigned int index = 0;
+        EXPECT_EQ(fscanf(fp, "%u", &index), 1) << path;
+        fclose(fp);
+        expected.emplace_back(entry->d_name, index);
+    }
+    closedir(dir);
+    std::sort(expected.begin(), expected.end());
+    ASSERT_FALSE(expected.empty());
+
+    const size_t capacity = 256; // MAX_IFCS in hostIf_IPClient_ReqHandler.cpp
+    unsigned int ifindexes[capacity];
+    memset(ifindexes, 0xff, sizeof(ifindexes));
+    getIPIfcIDs(ifindexes);
+    const size_t count = std::min(expected.size(), capacity);
+    for (size_t i = 0; i < count; i++) {
+        EXPECT_EQ(ifindexes[i], expected[i].second) << expected[i].first;
+    }
+    for (size_t i = count; i < capacity; i++) {
+        EXPECT_EQ(ifindexes[i], 0u) << "entry " << i;
     }
 }
 

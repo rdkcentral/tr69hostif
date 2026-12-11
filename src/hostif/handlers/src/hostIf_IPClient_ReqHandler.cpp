@@ -49,6 +49,12 @@
 #include "safec_lib.h"
 #include "secure_wrapper.h"
 #include <mutex>
+#include <algorithm>
+#include <string>
+#include <vector>
+#include <errno.h>
+#include <string.h>
+#include <net/if.h>
 
 #define MAX_IFCS 256
 
@@ -427,31 +433,28 @@ void IPClientReqHandler::registerUpdateCallback(updateCallback cb)
 }
 
 void getIPIfcIDs(unsigned int *ifindexes) {
-    int count = 0;
-    FILE *fp = v_secure_popen("r", "ls /sys/class/net");
-    if (!fp) {
-      perror("popen");
-      RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s:%d Failed to open /sys/class/net contents\n", __FILE__, __LINE__);
+    // All network interfaces, in name order like "ls /sys/class/net", read with if_nameindex()
+    // instead of one "cat /sys/class/net/<if>/ifindex" process per interface.
+    memset(ifindexes, 0, MAX_IFCS * sizeof(*ifindexes));
+    struct if_nameindex *if_list = if_nameindex();
+    if (!if_list) {
+      RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s:%d if_nameindex failed: %s\n", __FILE__, __LINE__, strerror(errno));
       return;
     }
 
-    char iface[256];
-    while (fgets(iface, sizeof(iface), fp)) {
-        iface[strcspn(iface, "\n")] = 0;
-
-        //char command[512];
-        //snprintf(command, sizeof(command), "cat /sys/class/net/%s/ifindex", iface);
-
-        FILE *ifindex_fp = v_secure_popen("r", "cat /sys/class/net/%s/ifindex", iface);
-        if (ifindex_fp) {
-            char buffer[64];
-            if (fgets(buffer, sizeof(buffer), ifindex_fp)) {
-                ifindexes[count++] = atoi(buffer);
-            }
-            v_secure_pclose(ifindex_fp);
-        }
+    std::vector<std::pair<std::string, unsigned int>> ifcs;
+    for (struct if_nameindex *ifc = if_list; ifc->if_index != 0; ifc++) {
+        ifcs.emplace_back(ifc->if_name, static_cast<unsigned int>(ifc->if_index));
     }
-    v_secure_pclose(fp);
+    if_freenameindex(if_list);
+
+    std::sort(ifcs.begin(), ifcs.end());
+    int count = 0;
+    for (const auto &ifc : ifcs) {
+        if (count == MAX_IFCS)
+            break;
+        ifindexes[count++] = ifc.second;
+    }
 }
 
 void IPClientReqHandler::checkForUpdates()
