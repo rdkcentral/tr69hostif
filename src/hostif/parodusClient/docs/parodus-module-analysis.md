@@ -1,5 +1,7 @@
 # Parodus Module Analysis
 
+> **Status update:** `startParodus`, `parodus.service`, and `parodus_bsp.path` have since been removed from `tr69hostif` and migrated to [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus), built and installed by its own recipe (Phase 3 of section 3.4 below). tr69hostif still creates the `/opt/bspcomplete.ini` / `/tmp/bspcomplete` trigger files unchanged; `start-parodus` now owns watching them and launching the `parodus` daemon. The remainder of this document describes the embedded architecture as it existed before that migration and the still-open proposal for separating the rest of the Parodus client (Phases 1, 2, and 4).
+
 ## Overview
 
 `tr69hostif` currently embeds the Parodus client directly as a compiled-in subsystem. This document explains why the integration is structured the way it is today, what problems that creates operationally, and what a separation into an independent module would look like.
@@ -52,7 +54,7 @@ flowchart TB
 | `webpa_attribute.cpp` | `parodusClient/pal/` | Translates WDMP GETATTR/SETATTR into notify-flag operations via `hostIf_GetAttributesMsgHandler`. |
 | `webpa_notification.cpp` | `parodusClient/pal/` | Builds notification WRP events and calls `sendNotification()`. Reads notify config from `notify_webpa_cfg.json`. |
 | `waldb.cpp` | `parodusClient/waldb/` | Parses the XML data model (`/tmp/data-model.xml`) to validate parameter names and resolve wildcard paths. Linked as `libwaldb.la` into the main binary. |
-| `startParodus.cpp` | `parodusClient/startParodus/` | Separate binary. Collects device identity (MAC, serial, partner ID, firmware version) and launches the `parodus` daemon via `v_secure_system`. |
+| `startParodus.cpp` (removed, now in `rdkcentral/start-parodus`) | previously `parodusClient/startParodus/` | Collects device identity (MAC, serial, partner ID, firmware version) and launches the `parodus` daemon via `v_secure_system`. |
 
 ### 1.4 Thread Lifecycle
 
@@ -72,9 +74,9 @@ Inside `libpd_client_mgr`:
 
 Because `connect_parodus()` detaches the thread, the main thread cannot `pthread_join(parodus_init_tid)` during shutdown. Any attempt to do so causes a crash (see the `pthread_detach_crash_fix` user memory note).
 
-### 1.5 startParodus Coupling
+### 1.5 startParodus Coupling (historical — since removed)
 
-`startParodus` is a separate compiled binary but lives inside the same source tree and build system. Its job is to read device identity parameters — many of which are TR-181 parameters — and launch the `parodus` daemon with them as command-line arguments. It reads several values via `getRFCParameter()` (serial number, boot time, server URL, token server URL) and reads partner ID directly from `/opt/www/authService/partnerId3.dat`, replicating the same PartnerId resolution logic that already exists in `XBSStore`.
+`startParodus` was a separate compiled binary but lived inside the same source tree and build system. Its job was to read device identity parameters — many of which are TR-181 parameters — and launch the `parodus` daemon with them as command-line arguments. It read several values via `getRFCParameter()` (serial number, boot time, server URL, token server URL) and read partner ID directly from `/opt/www/authService/partnerId3.dat`, replicating the same PartnerId resolution logic that already existed in `XBSStore`. This binary, along with `parodus.service` and `parodus_bsp.path`, has since been removed from `tr69hostif` and now lives in [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus).
 
 
 ## 2. Drawbacks and Issues with the Current Design
@@ -260,9 +262,9 @@ The exit flag `exit_parodus_recv` is set by `stop_parodus_recv_wait()`, but that
 
 `libwaldb.la` is linked directly into `tr69hostif`. This means the XML data-model XML is loaded into the same process address space and parsed at startup. The data model XML is large; loading it costs RSS memory even when the Parodus channel is not in use. If Parodus is not needed on a platform, the memory is still consumed because the library is unconditionally linked (even if `PARODUS_ENABLE` guards the thread creation, the library symbols are always resolved).
 
-### 2.5 Duplicate PartnerId Resolution in startParodus
+### 2.5 Duplicate PartnerId Resolution in startParodus (historical — since removed)
 
-`startParodus.cpp` re-implements PartnerId reading from `/opt/www/authService/partnerId3.dat` and falls back to `getRFCParameter()` for `Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId`. This duplicates the same logic that already exists in `Device_DeviceInfo.cpp::get_PartnerId_From_Script()` and `XBSStore`. There are now three independent code paths that each read PartnerId independently, each with their own fallback handling and file-open retry logic.
+`startParodus.cpp` re-implemented PartnerId reading from `/opt/www/authService/partnerId3.dat` and fell back to `getRFCParameter()` for `Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId`. This duplicated the same logic that already exists in `Device_DeviceInfo.cpp::get_PartnerId_From_Script()` and `XBSStore`. This duplication was removed from `tr69hostif` along with the rest of `startParodus`; any remaining duplication now lives solely in `rdkcentral/start-parodus`.
 
 ### 2.6 Configuration Is Fragmented Across Multiple Files
 
@@ -284,9 +286,9 @@ There is no single configuration object that a test or integration environment c
 
 Because the PAL layer calls `hostIf_GetMsgHandler()` / `hostIf_SetMsgHandler()` directly (function calls into the same process), it is impossible to unit-test the Parodus request dispatch path without bringing up the full `tr69hostif` subsystem. The unit tests in `parodusClient/gtest/` stub out waldb and the IPC layer but cannot test a real parameter GET through the Parodus path without the entire profile manager being initialized.
 
-### 2.8 Build Flag Inconsistency
+### 2.8 Build Flag Inconsistency (historical — startParodus since removed)
 
-Some platform builds define `PARODUS_ENABLE` to include the receive thread but do not define `WEB_CONFIG_ENABLED` or `WEBCONFIG_LITE_ENABLE`, leaving the startParodus binary unused but still compiled. The compile-time flag guards only the thread creation, not the library linkage, which means object files and their static data are always included.
+Some platform builds defined `PARODUS_ENABLE` to include the receive thread but did not define `WEB_CONFIG_ENABLED` or `WEBCONFIG_LITE_ENABLE`, leaving the startParodus binary unused but still compiled. The compile-time flag guarded only the thread creation, not the library linkage, which meant object files and their static data were always included. `startParodus` no longer builds as part of `tr69hostif`, so this inconsistency no longer applies to it.
 
 ---
 
@@ -369,7 +371,7 @@ A clean incremental migration is possible without rewriting everything at once:
 
 2. **Phase 2 — Remove waldb from tr69hostif link dependencies.** Move `libwaldb.la` out of `tr69hostif_LDADD`. Update the waldb `Makefile.am` to produce a shared or static library installable independently.
 
-3. **Phase 3 — Split the startParodus binary into its own deliverable.** Give it its own `configure.ac` or package. The binary reads device identity from `tr69hostif` via RBUS at startup rather than duplicating file reads.
+3. **Phase 3 — Split the startParodus binary into its own deliverable.** *(Completed.)* `startParodus`, `parodus.service`, and `parodus_bsp.path` were moved to [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus) with its own recipe. The file-based `/opt/bspcomplete.ini` / `/tmp/bspcomplete` trigger between `tr69hostif` and `start-parodus` was kept unchanged; a follow-up could still have it read device identity from `tr69hostif` via RBUS instead of duplicating file reads.
 
 4. **Phase 4 — Move the parodus thread into the standalone process.** The thread entry point `libpd_client_mgr` becomes `main()`. The `PARODUS_ENABLE` guard in `hostIf_main.cpp` is removed entirely.
 
