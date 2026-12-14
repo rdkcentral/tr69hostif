@@ -64,7 +64,7 @@ public:
 	static const FrameRate & getInstance(const std::string &name);
 
 	FrameRate(float value) {}
-	FrameRate(int id) {}
+	FrameRate(int id) : _value(0) {}
 	virtual ~FrameRate() {}
 };
 

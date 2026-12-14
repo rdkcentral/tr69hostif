@@ -180,6 +180,11 @@ rm -f stbservice_thunder_gtest
 make || { echo "ERROR: STBService Thunder gtest build failed"; exit 1; }
 ./stbservice_thunder_gtest || { echo "ERROR: STBService Thunder gtest execution failed"; exit 1; }
 echo "********************"
+echo "**** Compiling STBService libds gtest ****"
+rm -f stbservice_libds_gtest
+make stbservice_libds_gtest || { echo "ERROR: STBService libds gtest build failed"; exit 1; }
+./stbservice_libds_gtest || { echo "ERROR: STBService libds gtest execution failed"; exit 1; }
+echo "********************"
 
 cd $TOP_DIR
 

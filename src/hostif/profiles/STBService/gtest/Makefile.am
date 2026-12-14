@@ -66,3 +66,40 @@ stbservice_thunder_gtest_SOURCES = \
 stbservice_thunder_gtest_CPPFLAGS = $(COMMON_CPPFLAGS)
 stbservice_thunder_gtest_LDADD    = $(COMMON_LDADD)
 stbservice_thunder_gtest_CXXFLAGS = $(COMMON_CXXFLAGS)
+
+# libds (non-Thunder) STBService implementations, built against the Device Settings
+# stubs in src/unittest/stubs/ds. Not part of the default build; run_ut.sh builds it
+# with "make stbservice_libds_gtest".
+EXTRA_PROGRAMS = stbservice_libds_gtest
+
+stbservice_libds_gtest_SOURCES = \
+    $(TOP_DIR)/src/hostif/profiles/STBService/Components_AudioOutput.cpp \
+    $(TOP_DIR)/src/hostif/profiles/STBService/Components_SPDIF.cpp \
+    $(TOP_DIR)/src/hostif/profiles/STBService/Components_DisplayDevice.cpp \
+    $(TOP_DIR)/src/hostif/profiles/STBService/Components_HDMI.cpp \
+    $(TOP_DIR)/src/hostif/profiles/STBService/Components_VideoDecoder.cpp \
+    $(TOP_DIR)/src/hostif/profiles/STBService/Components_VideoOutput.cpp \
+    $(TOP_DIR)/src/hostif/src/hostIf_utils.cpp \
+    $(TOP_DIR)/src/hostif/src/IniFile.cpp \
+    $(TOP_DIR)/src/unittest/stubs/secure_wrapper.c \
+    $(TOP_DIR)/src/hostif/profiles/STBService/gtest/gtest_stbservice_libds.cpp
+
+stbservice_libds_gtest_CPPFLAGS = \
+    -DGTEST_ENABLE \
+    -DUNIT_TEST \
+    -DSAFEC_DUMMY_API \
+    -I$(TOP_DIR)/src/hostif/profiles/STBService/gtest/libds_stubs \
+    -I/usr/include \
+    -I/usr/include/cjson \
+    -I/usr/include/glib-2.0 \
+    -I/usr/lib/x86_64-linux-gnu/glib-2.0/include \
+    -I$(TOP_DIR)/src/hostif/include \
+    -I$(TOP_DIR)/src/hostif/profiles/STBService \
+    -I$(TOP_DIR)/src/hostif/handlers/include \
+    -I$(TOP_DIR)/src/unittest/stubs \
+    -I$(TOP_DIR)/src/unittest/stubs/ds \
+    -I$(TOP_DIR)/src/unittest/stubs/rbus/include \
+    -I/usr/local/include
+stbservice_libds_gtest_CXXFLAGS = -std=c++11 $(COMMON_CXXFLAGS)
+stbservice_libds_gtest_CFLAGS   = $(GLIB_CFLAGS) -fprofile-arcs -ftest-coverage
+stbservice_libds_gtest_LDADD    = $(COMMON_LDADD) -lcurl

@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-11  
+**Generated:** 2026-12-14  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -200,6 +200,7 @@
 | `hostif/profiles/STBService/Components_VideoOutput_Thunder.cpp` | 73.8% (135/183) | 55.6% (10/18) | `███████████████░░░░░` |
 | `hostif/profiles/STBService/Components_XrdkEMMC.cpp` | — | — | no data |
 | `hostif/profiles/STBService/Components_XrdkSDCard.cpp` | — | — | no data |
+| `hostif/profiles/STBService/gtest/gtest_stbservice_libds.cpp` | — | — | no data |
 | `hostif/profiles/STBService/gtest/gtest_stbservice_thunder.cpp` | — | — | no data |
 | `hostif/profiles/STBService/gtest/thunder_plugin_stub.cpp` | — | — | no data |
 | `hostif/profiles/StorageService/Service_Storage.cpp` | — | — | no data |

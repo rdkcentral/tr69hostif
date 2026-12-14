@@ -300,10 +300,10 @@ public:
 	int getColorDepth() const;
         int getQuantizationRange() const;
         void getCurrentOutputSettings(int &videoEOTF, int &matrixCoefficients, int &colorSpace, int &colorDepth, int &quantizationRange) const;
-	const unsigned int getPreferredColorDepth(bool persist = true) ;
+	unsigned int getPreferredColorDepth(bool persist = true) ;
 	void setPreferredColorDepth(const unsigned int colordepth, bool persist = true);
 	void getColorDepthCapabilities (unsigned int *capabilities) const;
-	VideoOutputPort(const std::string& name) {}
+	VideoOutputPort(const std::string& name) : _type(0), _index(0), _id(0), _handle(0), _enabled(false), _contentProtected(false), _displayConnected(false), _aPortId(0) {}
 
 private:
 	Display _display;
