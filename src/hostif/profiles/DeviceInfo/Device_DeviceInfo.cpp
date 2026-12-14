@@ -4270,10 +4270,12 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
     {
         ret = set_xRDKDownloadManager_InstallPackage(stMsgData);
     }
+	#ifdef USE_REMOTE_DEBUGGER
     else if (strcasecmp(stMsgData->paramName, X_RDKDownloadManager_DownloadStatus) == 0)
     {
         ret = set_xRDKDownloadManager_DownloadStatus(stMsgData);
     }
+	#endif
     else if (strcasecmp(stMsgData->paramName, X_RDKDownloadManager_PackageInstallPath) == 0)
     {
         ret = set_xRDKDownloadManager_PackageInstallPath(stMsgData);
@@ -6209,7 +6211,7 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
     RDK_LOG(RDK_LOG_TRACE1, LOG_TR69HOSTIF, "[%s] Exiting..\n", __FUNCTION__ );
     return OK;
 }
-
+#ifdef USE_REMOTE_DEBUGGER
 int hostIf_DeviceInfo::set_xRDKDownloadManager_DownloadStatus(HOSTIF_MsgData_t * stMsgData)
 {
     int ret = NOK;
@@ -6270,7 +6272,7 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_DownloadStatus(HOSTIF_MsgData_t *
 
     return ret;
 }
-
+#endif
 #ifdef GTEST_ENABLE
 bool (*ValidateInput_ArgumentsFunc()) (char *input, FILE *tmp_fptr)
 {
