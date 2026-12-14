@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-11  
+**Generated:** 2026-12-14  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -14,9 +14,9 @@
 | Metric | Value |
 |---|:---:|
 | Source functions found (lcov) | 971 |
-| Functions hit (lcov) | 575 |
-| Functions not hit (lcov) | 396 |
-| Current functional coverage (lcov) | 59.2% |
+| Functions hit (lcov) | 579 |
+| Functions not hit (lcov) | 392 |
+| Current functional coverage (lcov) | 59.6% |
 | Target L2 functional coverage | ~100% |
 
 > Function counts and hits use lcov FNF/FNH records from matched source files.
@@ -27,12 +27,12 @@
 | Metric | Value |
 |---|:---:|
 | Feature files | 36 |
-| Feature scenarios | 482 |
+| Feature scenarios | 486 |
 | Pytest files | 30 |
-| Test functions (`test_*`) | 500 |
+| Test functions (`test_*`) | 504 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 52.0% (7836 of 15056 lines) |
+| Line coverage (lcov) | 52.3% (7878 of 15056 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -76,8 +76,8 @@
 | 26 | `tr69hostif_thunder_negative_edge_cases.feature` | 3 | `tr69hostif_thunder_negative_edge_cases.py` | 3 | PASS |
 | 27 | `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | PASS |
 | 28 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 | `tr69hostif_webpa_negative_edge_cases.py` | 6 | PASS |
-| 29 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 | `tr69hostif_webpa_rdkdlmgr.py` | 9 | PASS |
-| | **Totals** | **384** | | **464** | |
+| 29 | `tr69hostif_webpa_rdkdlmgr.feature` | 13 | `tr69hostif_webpa_rdkdlmgr.py` | 13 | PASS |
+| | **Totals** | **388** | | **468** | |
 
 > PASS means the test-definition count meets the scenario count, not that tests passed.
 > Matching uses the same relative directory and feature stem, with an optional
@@ -126,7 +126,7 @@
 | `backgroundrun.c` | — | — | no data |
 | `hostif/handlers/src/gtest/handlers_test.cpp` | — | — | no data |
 | `hostif/handlers/src/hostIf_DHCPv4Client_ReqHandler.cpp` | — | — | no data |
-| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 72.1% (295/409) | 54.5% (6/11) | `██████████████░░░░░░` |
+| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 72.6% (297/409) | 54.5% (6/11) | `███████████████░░░░░` |
 | `hostif/handlers/src/hostIf_EthernetClient_ReqHandler.cpp` | 59.6% (118/198) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/handlers/src/hostIf_IARM_ReqHandler.cpp` | 30.5% (58/190) | 29.4% (5/17) | `██████░░░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_IPClient_ReqHandler.cpp` | 54.4% (123/226) | 53.8% (7/13) | `███████████░░░░░░░░░` |
@@ -162,7 +162,7 @@
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
 | `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.0% (1480/2904) | 77.4% (120/155) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 52.3% (1520/2904) | 80.0% (124/155) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
@@ -396,8 +396,8 @@
 | 33 | `tr69hostif_time_chrony.feature` | 29 |
 | 34 | `tr69hostif_webpa.feature` | 16 |
 | 35 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 |
-| 36 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 |
-| | **Total** | **482** |
+| 36 | `tr69hostif_webpa_rdkdlmgr.feature` | 13 |
+| | **Total** | **486** |
 
 ### Test Files
 
@@ -432,5 +432,5 @@
 | 27 | `tr69hostif_thunder_negative_edge_cases.py` | 3 |
 | 28 | `tr69hostif_webpa.py` | 17 |
 | 29 | `tr69hostif_webpa_negative_edge_cases.py` | 6 |
-| 30 | `tr69hostif_webpa_rdkdlmgr.py` | 9 |
-| | **Total** | **500** |
+| 30 | `tr69hostif_webpa_rdkdlmgr.py` | 13 |
+| | **Total** | **504** |
