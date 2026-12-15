@@ -27,12 +27,12 @@
 | Metric | Value |
 |---|:---:|
 | Feature files | 36 |
-| Feature scenarios | 482 |
+| Feature scenarios | 484 |
 | Pytest files | 30 |
-| Test functions (`test_*`) | 503 |
+| Test functions (`test_*`) | 505 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 52.0% (7839 of 15081 lines) |
+| Line coverage (lcov) | 52.0% (7837 of 15081 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -69,7 +69,7 @@
 | 19 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 | PASS |
 | 20 | `tr69hostif_processor_processstatus.feature` | 9 | `tr69hostif_processor_processstatus.py` | 9 | PASS |
 | 21 | `tr69hostif_rfc_store.feature` | 7 | `tr69hostif_rfc_store.py` | 7 | PASS |
-| 22 | `tr69hostif_rfc_store_params.feature` | 20 | `tr69hostif_rfc_store_params.py` | 20 | PASS |
+| 22 | `tr69hostif_rfc_store_params.feature` | 22 | `tr69hostif_rfc_store_params.py` | 22 | PASS |
 | 23 | `tr69hostif_std_params.feature` | 9 | `tr69hostif_std_params.py` | 9 | PASS |
 | 24 | `tr69hostif_storageservice.feature` | 15 | `tr69hostif_storageservice.py` | 15 | PASS |
 | 25 | `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | PASS |
@@ -77,7 +77,7 @@
 | 27 | `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | PASS |
 | 28 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 | `tr69hostif_webpa_negative_edge_cases.py` | 6 | PASS |
 | 29 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 | `tr69hostif_webpa_rdkdlmgr.py` | 9 | PASS |
-| | **Totals** | **384** | | **467** | |
+| | **Totals** | **386** | | **469** | |
 
 > PASS means the test-definition count meets the scenario count, not that tests passed.
 > Matching uses the same relative directory and feature stem, with an optional
@@ -162,7 +162,7 @@
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
 | `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 50.6% (1483/2929) | 76.9% (120/156) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 50.6% (1481/2929) | 76.9% (120/156) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
@@ -385,7 +385,7 @@
 | 23 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 |
 | 24 | `tr69hostif_processor_processstatus.feature` | 9 |
 | 25 | `tr69hostif_rfc_store.feature` | 7 |
-| 26 | `tr69hostif_rfc_store_params.feature` | 20 |
+| 26 | `tr69hostif_rfc_store_params.feature` | 22 |
 | 27 | `tr69hostif_secure_debug_state.feature` | 6 |
 | 28 | `tr69hostif_std_params.feature` | 9 |
 | 29 | `tr69hostif_storageservice.feature` | 15 |
@@ -396,7 +396,7 @@
 | 34 | `tr69hostif_webpa.feature` | 16 |
 | 35 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 |
 | 36 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 |
-| | **Total** | **482** |
+| | **Total** | **484** |
 
 ### Test Files
 
@@ -423,7 +423,7 @@
 | 19 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 |
 | 20 | `tr69hostif_processor_processstatus.py` | 9 |
 | 21 | `tr69hostif_rfc_store.py` | 7 |
-| 22 | `tr69hostif_rfc_store_params.py` | 20 |
+| 22 | `tr69hostif_rfc_store_params.py` | 22 |
 | 23 | `tr69hostif_stbservice_thunder.py` | 36 |
 | 24 | `tr69hostif_std_params.py` | 9 |
 | 25 | `tr69hostif_storageservice.py` | 15 |
@@ -432,4 +432,4 @@
 | 28 | `tr69hostif_webpa.py` | 17 |
 | 29 | `tr69hostif_webpa_negative_edge_cases.py` | 6 |
 | 30 | `tr69hostif_webpa_rdkdlmgr.py` | 9 |
-| | **Total** | **503** |
+| | **Total** | **505** |
