@@ -106,3 +106,13 @@ Feature: RFC Store Control and Feature Parameters SET via rbus
   Scenario: SET Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Resourcemonitor.HardThresholdDeltaPercentage
     When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Resourcemonitor.HardThresholdDeltaPercentage" to "20" as uint via rbus
     Then the rbus response should indicate success
+
+  Scenario: SET and GET Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay to false
+    When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay" to "false" as boolean via rbus
+    Then the rbus response should indicate success
+    And a GET of "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay" should return "false"
+
+  Scenario: SET and GET Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay to true
+    When I SET "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay" to "true" as boolean via rbus
+    Then the rbus response should indicate success
+    And a GET of "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay" should return "true"
