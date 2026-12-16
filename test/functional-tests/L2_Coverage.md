@@ -68,8 +68,8 @@
 | 18 | `tr69hostif_opsdevicemgmt_logging.feature` | 7 | `tr69hostif_opsdevicemgmt_logging.py` | 7 | PASS |
 | 19 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 | PASS |
 | 20 | `tr69hostif_processor_processstatus.feature` | 9 | `tr69hostif_processor_processstatus.py` | 9 | PASS |
-| 21 | `tr69hostif_rfc_store.feature` | 7 | `tr69hostif_rfc_store.py` | 4 | **GAP** (3 missing) |
-| 22 | `tr69hostif_rfc_store_params.feature` | 20 | `tr69hostif_rfc_store_params.py` | 20 | PASS |
+| 21 | `tr69hostif_rfc_store.feature` | 7 | `tr69hostif_rfc_store.py` | 7 | PASS |
+| 22 | `tr69hostif_rfc_store_params.feature` | 22 | `tr69hostif_rfc_store_params.py` | 22 | PASS |
 | 23 | `tr69hostif_std_params.feature` | 9 | `tr69hostif_std_params.py` | 9 | PASS |
 | 24 | `tr69hostif_storageservice.feature` | 15 | `tr69hostif_storageservice.py` | 15 | PASS |
 | 25 | `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | PASS |
@@ -303,7 +303,6 @@
 | `tr69hostif_deviceip.feature` | 9 | 5 | **4** |
 | `tr69hostif_handlers_communications.feature` | 21 | 10 | **11** |
 | `tr69hostif_http_server.feature` | 14 | 8 | **6** |
-| `tr69hostif_rfc_store.feature` | 7 | 4 | **3** |
 
 **Orphan tests** (no feature file):
 
@@ -386,7 +385,7 @@
 | 23 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 |
 | 24 | `tr69hostif_processor_processstatus.feature` | 9 |
 | 25 | `tr69hostif_rfc_store.feature` | 7 |
-| 26 | `tr69hostif_rfc_store_params.feature` | 20 |
+| 26 | `tr69hostif_rfc_store_params.feature` | 22 |
 | 27 | `tr69hostif_secure_debug_state.feature` | 6 |
 | 28 | `tr69hostif_std_params.feature` | 9 |
 | 29 | `tr69hostif_storageservice.feature` | 15 |
@@ -423,8 +422,8 @@
 | 18 | `tr69hostif_opsdevicemgmt_logging.py` | 7 |
 | 19 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 |
 | 20 | `tr69hostif_processor_processstatus.py` | 9 |
-| 21 | `tr69hostif_rfc_store.py` | 4 |
-| 22 | `tr69hostif_rfc_store_params.py` | 20 |
+| 21 | `tr69hostif_rfc_store.py` | 7 |
+| 22 | `tr69hostif_rfc_store_params.py` | 22 |
 | 23 | `tr69hostif_stbservice_thunder.py` | 36 |
 | 24 | `tr69hostif_std_params.py` | 9 |
 | 25 | `tr69hostif_storageservice.py` | 15 |
