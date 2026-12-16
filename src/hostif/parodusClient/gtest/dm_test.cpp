@@ -299,6 +299,23 @@ TEST(datamodelTest, ParameterExistPositive) {
     EXPECT_NE(match, 0);
 }
 
+TEST(datamodelTest, RDKWindowManager_EnableVirtualDisplay_Exists) {
+    ASSERT_EQ(loadDataModel(), DB_SUCCESS);
+
+    DataModelParam dmParam = {0};
+    const char* dbParamName = "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay";
+    ASSERT_NE(getParamInfoFromDataModel(getDataModelHandle(), dbParamName, &dmParam), 0);
+
+    ASSERT_NE(dmParam.dataType, nullptr);
+    ASSERT_NE(dmParam.access, nullptr);
+    ASSERT_NE(dmParam.defaultValue, nullptr);
+    EXPECT_STREQ(dmParam.dataType, "boolean");
+    EXPECT_STREQ(dmParam.access, "readWrite");
+    EXPECT_STREQ(dmParam.defaultValue, "true");
+
+    freeDataModelParam(dmParam);
+}
+
 TEST(datamodelTest, ParameterListTest) {
     
     char **pParam_name_list;
