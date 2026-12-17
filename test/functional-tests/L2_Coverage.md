@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-15  
+**Generated:** 2026-12-16  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -13,10 +13,10 @@
 
 | Metric | Value |
 |---|:---:|
-| Source functions found (lcov) | 972 |
+| Source functions found (lcov) | 966 |
 | Functions hit (lcov) | 575 |
-| Functions not hit (lcov) | 397 |
-| Current functional coverage (lcov) | 59.2% |
+| Functions not hit (lcov) | 391 |
+| Current functional coverage (lcov) | 59.5% |
 | Target L2 functional coverage | ~100% |
 
 > Function counts and hits use lcov FNF/FNH records from matched source files.
@@ -32,7 +32,7 @@
 | Test functions (`test_*`) | 505 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 52.0% (7837 of 15081 lines) |
+| Line coverage (lcov) | 52.9% (7839 of 14823 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -155,14 +155,12 @@
 | `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/85) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_notification.cpp` | 4.2% (5/118) | 25.0% (1/4) | `█░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_parameter.cpp` | 25.9% (112/432) | 60.0% (9/15) | `█████░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/startParodus/startParodus.cpp` | 0.0% (0/258) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/startParodus/startParodus_spport.cpp` | — | — | no data |
 | `hostif/parodusClient/waldb/waldb.cpp` | 80.9% (416/514) | 95.5% (21/22) | `████████████████░░░░` |
 | `hostif/profiles/DHCPv4/Device_DHCPv4_Client.cpp` | — | — | no data |
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
 | `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 50.6% (1481/2929) | 76.9% (120/156) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 50.6% (1483/2929) | 76.9% (120/156) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
