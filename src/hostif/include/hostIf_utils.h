@@ -38,7 +38,7 @@
 #include <curl/curl.h>
 #include "cJSON.h"
 
-#define REBOOT_SCR "backgroundrun sh /rebootNow.sh -s hostIf_utils"
+#define REBOOT_SCR "backgroundrun sh /rebootNow.sh -s hostIf_utils -r Device_Reset -o \"Triggering Device Reset from tr181 parameter\""
 #define SCR_PATH "/lib/rdk"
 #define NTP_FILE_NAME "/opt/persistent/firstNtpTime"
 #define FW_DWN_FILE_PATH "/opt/fwdnldstatus.txt"
