@@ -80,6 +80,7 @@ Choose the unit that matches the build-time feature set and deployment model.
 - The daemon is highly feature-gated. Missing headers or libraries typically indicate a mismatched `./configure` flag set for the target platform.
 - Data-model availability is a runtime prerequisite even when the binary builds successfully.
 - WebPA/Parodus support depends on both build-time enablement and valid runtime configuration in `/etc/webpa_cfg.json`.
+- The configuration sources are now owned by `rdkcentral/start-parodus`: [`source/parodusStart/rdkv/conf/webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/webpa_cfg.json) and [`source/parodusStart/rdkv/conf/notify_webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/notify_webpa_cfg.json). Ensure image packaging installs the defaults into `/etc` from the new source locations; the source relocation does not change runtime paths or `/opt` overrides.
 
 ## Example Development Build
 

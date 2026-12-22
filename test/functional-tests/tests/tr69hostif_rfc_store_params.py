@@ -201,3 +201,19 @@ def test_RFC_ResourceMonitor_HardThresholdDeltaPercentage_Set_Handler():
     VALUE = "20"
     rstdout = rbus_set_data(DATA_ELEMENT_NAME, "uint", VALUE)
     assert RBUS_SUCCESS_STRING in rstdout
+
+
+@pytest.mark.run(order=101)
+def test_RFC_RDKWindowManager_EnableVirtualDisplay_Set_False_Get():
+    DATA_ELEMENT_NAME = "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay"
+    rstdout = rbus_set_data(DATA_ELEMENT_NAME, "boolean", "false")
+    assert RBUS_SUCCESS_STRING in rstdout
+    assert rbus_get_value(DATA_ELEMENT_NAME) == "false"
+
+
+@pytest.mark.run(order=102)
+def test_RFC_RDKWindowManager_EnableVirtualDisplay_Set_True_Get():
+    DATA_ELEMENT_NAME = "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.RDKWindowManager.EnableVirtualDisplay"
+    rstdout = rbus_set_data(DATA_ELEMENT_NAME, "boolean", "true")
+    assert RBUS_SUCCESS_STRING in rstdout
+    assert rbus_get_value(DATA_ELEMENT_NAME) == "true"

@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-14  
+**Generated:** 2026-12-22  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -13,10 +13,10 @@
 
 | Metric | Value |
 |---|:---:|
-| Source functions found (lcov) | 971 |
-| Functions hit (lcov) | 575 |
-| Functions not hit (lcov) | 396 |
-| Current functional coverage (lcov) | 59.2% |
+| Source functions found (lcov) | 966 |
+| Functions hit (lcov) | 579 |
+| Functions not hit (lcov) | 387 |
+| Current functional coverage (lcov) | 59.9% |
 | Target L2 functional coverage | ~100% |
 
 > Function counts and hits use lcov FNF/FNH records from matched source files.
@@ -27,12 +27,12 @@
 | Metric | Value |
 |---|:---:|
 | Feature files | 36 |
-| Feature scenarios | 482 |
+| Feature scenarios | 488 |
 | Pytest files | 30 |
-| Test functions (`test_*`) | 500 |
+| Test functions (`test_*`) | 509 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 52.1% (7838 of 15056 lines) |
+| Line coverage (lcov) | 53.2% (7879 of 14823 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -68,16 +68,16 @@
 | 18 | `tr69hostif_opsdevicemgmt_logging.feature` | 7 | `tr69hostif_opsdevicemgmt_logging.py` | 7 | PASS |
 | 19 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 | PASS |
 | 20 | `tr69hostif_processor_processstatus.feature` | 9 | `tr69hostif_processor_processstatus.py` | 9 | PASS |
-| 21 | `tr69hostif_rfc_store.feature` | 7 | `tr69hostif_rfc_store.py` | 4 | **GAP** (3 missing) |
-| 22 | `tr69hostif_rfc_store_params.feature` | 20 | `tr69hostif_rfc_store_params.py` | 20 | PASS |
+| 21 | `tr69hostif_rfc_store.feature` | 7 | `tr69hostif_rfc_store.py` | 7 | PASS |
+| 22 | `tr69hostif_rfc_store_params.feature` | 22 | `tr69hostif_rfc_store_params.py` | 22 | PASS |
 | 23 | `tr69hostif_std_params.feature` | 9 | `tr69hostif_std_params.py` | 9 | PASS |
 | 24 | `tr69hostif_storageservice.feature` | 15 | `tr69hostif_storageservice.py` | 15 | PASS |
 | 25 | `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | PASS |
 | 26 | `tr69hostif_thunder_negative_edge_cases.feature` | 3 | `tr69hostif_thunder_negative_edge_cases.py` | 3 | PASS |
 | 27 | `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | PASS |
 | 28 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 | `tr69hostif_webpa_negative_edge_cases.py` | 6 | PASS |
-| 29 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 | `tr69hostif_webpa_rdkdlmgr.py` | 9 | PASS |
-| | **Totals** | **384** | | **464** | |
+| 29 | `tr69hostif_webpa_rdkdlmgr.feature` | 13 | `tr69hostif_webpa_rdkdlmgr.py` | 13 | PASS |
+| | **Totals** | **390** | | **473** | |
 
 > PASS means the test-definition count meets the scenario count, not that tests passed.
 > Matching uses the same relative directory and feature stem, with an optional
@@ -126,7 +126,7 @@
 | `backgroundrun.c` | — | — | no data |
 | `hostif/handlers/src/gtest/handlers_test.cpp` | — | — | no data |
 | `hostif/handlers/src/hostIf_DHCPv4Client_ReqHandler.cpp` | — | — | no data |
-| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 72.1% (295/409) | 54.5% (6/11) | `██████████████░░░░░░` |
+| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 72.6% (297/409) | 54.5% (6/11) | `███████████████░░░░░` |
 | `hostif/handlers/src/hostIf_EthernetClient_ReqHandler.cpp` | 59.6% (118/198) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/handlers/src/hostIf_IARM_ReqHandler.cpp` | 30.5% (58/190) | 29.4% (5/17) | `██████░░░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_IPClient_ReqHandler.cpp` | 54.4% (123/226) | 53.8% (7/13) | `███████████░░░░░░░░░` |
@@ -155,14 +155,12 @@
 | `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/85) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_notification.cpp` | 4.2% (5/118) | 25.0% (1/4) | `█░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_parameter.cpp` | 25.9% (112/432) | 60.0% (9/15) | `█████░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/startParodus/startParodus.cpp` | 0.0% (0/258) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/startParodus/startParodus_spport.cpp` | — | — | no data |
 | `hostif/parodusClient/waldb/waldb.cpp` | 80.9% (416/514) | 95.5% (21/22) | `████████████████░░░░` |
 | `hostif/profiles/DHCPv4/Device_DHCPv4_Client.cpp` | — | — | no data |
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
 | `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.0% (1482/2904) | 77.4% (120/155) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.9% (1521/2929) | 79.5% (124/156) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
@@ -303,7 +301,6 @@
 | `tr69hostif_deviceip.feature` | 9 | 5 | **4** |
 | `tr69hostif_handlers_communications.feature` | 21 | 10 | **11** |
 | `tr69hostif_http_server.feature` | 14 | 8 | **6** |
-| `tr69hostif_rfc_store.feature` | 7 | 4 | **3** |
 
 **Orphan tests** (no feature file):
 
@@ -386,7 +383,7 @@
 | 23 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 |
 | 24 | `tr69hostif_processor_processstatus.feature` | 9 |
 | 25 | `tr69hostif_rfc_store.feature` | 7 |
-| 26 | `tr69hostif_rfc_store_params.feature` | 20 |
+| 26 | `tr69hostif_rfc_store_params.feature` | 22 |
 | 27 | `tr69hostif_secure_debug_state.feature` | 6 |
 | 28 | `tr69hostif_std_params.feature` | 9 |
 | 29 | `tr69hostif_storageservice.feature` | 15 |
@@ -396,8 +393,8 @@
 | 33 | `tr69hostif_time_chrony.feature` | 29 |
 | 34 | `tr69hostif_webpa.feature` | 16 |
 | 35 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 |
-| 36 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 |
-| | **Total** | **482** |
+| 36 | `tr69hostif_webpa_rdkdlmgr.feature` | 13 |
+| | **Total** | **488** |
 
 ### Test Files
 
@@ -423,8 +420,8 @@
 | 18 | `tr69hostif_opsdevicemgmt_logging.py` | 7 |
 | 19 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 |
 | 20 | `tr69hostif_processor_processstatus.py` | 9 |
-| 21 | `tr69hostif_rfc_store.py` | 4 |
-| 22 | `tr69hostif_rfc_store_params.py` | 20 |
+| 21 | `tr69hostif_rfc_store.py` | 7 |
+| 22 | `tr69hostif_rfc_store_params.py` | 22 |
 | 23 | `tr69hostif_stbservice_thunder.py` | 36 |
 | 24 | `tr69hostif_std_params.py` | 9 |
 | 25 | `tr69hostif_storageservice.py` | 15 |
@@ -432,5 +429,5 @@
 | 27 | `tr69hostif_thunder_negative_edge_cases.py` | 3 |
 | 28 | `tr69hostif_webpa.py` | 17 |
 | 29 | `tr69hostif_webpa_negative_edge_cases.py` | 6 |
-| 30 | `tr69hostif_webpa_rdkdlmgr.py` | 9 |
-| | **Total** | **500** |
+| 30 | `tr69hostif_webpa_rdkdlmgr.py` | 13 |
+| | **Total** | **509** |
