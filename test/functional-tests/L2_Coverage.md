@@ -155,8 +155,6 @@
 | `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/85) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_notification.cpp` | 4.2% (5/118) | 25.0% (1/4) | `█░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_parameter.cpp` | 25.9% (112/432) | 60.0% (9/15) | `█████░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/startParodus/startParodus.cpp` | 0.0% (0/258) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/startParodus/startParodus_spport.cpp` | — | — | no data |
 | `hostif/parodusClient/waldb/waldb.cpp` | 80.9% (416/514) | 95.5% (21/22) | `████████████████░░░░` |
 | `hostif/profiles/DHCPv4/Device_DHCPv4_Client.cpp` | — | — | no data |
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
