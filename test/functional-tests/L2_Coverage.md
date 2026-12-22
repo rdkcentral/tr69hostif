@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-16  
+**Generated:** 2026-12-22  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -13,10 +13,10 @@
 
 | Metric | Value |
 |---|:---:|
-| Source functions found (lcov) | 972 |
+| Source functions found (lcov) | 966 |
 | Functions hit (lcov) | 579 |
-| Functions not hit (lcov) | 393 |
-| Current functional coverage (lcov) | 59.6% |
+| Functions not hit (lcov) | 387 |
+| Current functional coverage (lcov) | 59.9% |
 | Target L2 functional coverage | ~100% |
 
 > Function counts and hits use lcov FNF/FNH records from matched source files.
@@ -32,7 +32,7 @@
 | Test functions (`test_*`) | 509 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 52.2% (7879 of 15081 lines) |
+| Line coverage (lcov) | 53.2% (7879 of 14823 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
