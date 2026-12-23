@@ -174,10 +174,6 @@ make
 ./devieInfo_gtest
 echo "********************"
 
-cd $TOP_DIR/src/hostif/profiles/DeviceInfo/
-gcov -b -c devieInfo_gtest-XrdkCentralComBSStore.gcno
-cat XrdkCentralComBSStore.cpp.gcov
-
 echo "**** Compiling STBService Thunder gtest ****"
 cd $TOP_DIR/src/hostif/profiles/STBService/gtest
 rm -f stbservice_thunder_gtest
