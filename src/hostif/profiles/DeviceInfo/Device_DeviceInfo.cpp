@@ -4271,10 +4271,12 @@ int hostIf_DeviceInfo::set_xRDKCentralComRFC(HOSTIF_MsgData_t * stMsgData)
     {
         ret = set_xRDKDownloadManager_InstallPackage(stMsgData);
     }
+	#ifdef USE_REMOTE_DEBUGGER
     else if (strcasecmp(stMsgData->paramName, X_RDKDownloadManager_DownloadStatus) == 0)
     {
         ret = set_xRDKDownloadManager_DownloadStatus(stMsgData);
     }
+	#endif
     else if (strcasecmp(stMsgData->paramName, X_RDKDownloadManager_PackageInstallPath) == 0)
     {
         ret = set_xRDKDownloadManager_PackageInstallPath(stMsgData);
@@ -6231,15 +6233,18 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
     }
 
     std::string::size_type dashPos = toolName.rfind('-');
-    if (dashPos != std::string::npos)
-    {
+    if (dashPos != std::string::npos) {
         std::string suffix = toolName.substr(dashPos + 1);
-        if (suffix == "strace" || suffix == "tcpdump")
+
+        if (suffix == "strace" ||
+            suffix == "tcpdump" ||
+            suffix == "lsof" ||
+            suffix == "netstat")
         {
             toolName = std::move(suffix);
         }
     }
-
+    
     RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s] Executing Command rdm %s \n", __FUNCTION__ , packageSpec.c_str());
 
     ret = v_secure_system("backgroundrun rdm -v \"%s\" >> /opt/logs/rdm_status.log 2>&1", packageSpec.c_str());
@@ -6249,7 +6254,10 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
         return NOK;
     }
 
-    if (toolName == "strace" || toolName == "tcpdump")
+    if (toolName == "strace" ||
+        toolName == "tcpdump" ||
+        toolName == "lsof" ||
+        toolName == "netstat")
     {
         std::ifstream ttlFile("/tmp/.rdm_debug_tool_expiry_value");
         unsigned long long ttl = 3600;
@@ -6334,7 +6342,6 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_DownloadStatus(HOSTIF_MsgData_t *
     return ret;
 }
 #endif
-
 #ifdef GTEST_ENABLE
 bool (*ValidateInput_ArgumentsFunc()) (char *input, FILE *tmp_fptr)
 {
