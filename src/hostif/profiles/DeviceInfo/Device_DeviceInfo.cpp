@@ -6233,25 +6233,32 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
     }
 
     std::string::size_type dashPos = toolName.rfind('-');
-    if (dashPos != std::string::npos)
-    {
+    if (dashPos != std::string::npos) {
         std::string suffix = toolName.substr(dashPos + 1);
-        if (suffix == "strace" || suffix == "tcpdump")
+
+        if (suffix == "strace" ||
+            suffix == "tcpdump" ||
+            suffix == "lsof" ||
+            suffix == "netstat")
         {
             toolName = std::move(suffix);
         }
     }
-
+    
     RDK_LOG(RDK_LOG_INFO, LOG_TR69HOSTIF, "[%s] Executing Command rdm %s \n", __FUNCTION__ , packageSpec.c_str());
 
     ret = v_secure_system("backgroundrun rdm -v \"%s\" >> /opt/logs/rdm_status.log 2>&1", packageSpec.c_str());
 
-    if (ret != 0) {
+    if (ret != 0) 
+    {
         RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] Failed to execute the command. Returned error code '%d'\n", __FUNCTION__, ret);
         return NOK;
     }
 
-    if (toolName == "strace" || toolName == "tcpdump")
+    if (toolName == "strace" ||
+        toolName == "tcpdump" ||
+        toolName == "lsof" ||
+        toolName == "netstat")
     {
         std::ifstream ttlFile("/tmp/.rdm_debug_tool_expiry_value");
         unsigned long long ttl = 3600;

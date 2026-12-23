@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-22  
+**Generated:** 2026-12-23  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -32,7 +32,7 @@
 | Test functions (`test_*`) | 509 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 53.2% (7879 of 14823 lines) |
+| Line coverage (lcov) | 53.2% (7882 of 14829 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -160,7 +160,7 @@
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
 | `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.9% (1521/2929) | 79.5% (124/156) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.9% (1524/2935) | 79.5% (124/156) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
