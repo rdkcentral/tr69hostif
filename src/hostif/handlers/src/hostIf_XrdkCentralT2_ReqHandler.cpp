@@ -172,6 +172,7 @@ int XRdkCentralT2::handleGetMsg(HOSTIF_MsgData_t *stMsgData)
                     memset (stMsgData->paramValueLong, '\0', iParamLen+1);
                     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] read data size: %d\n", __FILE__, __FUNCTION__, __LINE__, iParamLen);
                     strncpy(stMsgData->paramValueLong, paramValue, iParamLen);
+                stMsgData->paramValueLong[iParamLen] = '\0';
                 }
             }
             else {
