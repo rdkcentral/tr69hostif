@@ -6241,7 +6241,7 @@ int hostIf_DeviceInfo::set_xRDKDownloadManager_InstallPackage(HOSTIF_MsgData_t *
             suffix == "lsof" ||
             suffix == "netstat")
         {
-            toolName = suffix;
+            toolName = std::move(suffix);
         }
     }
     
