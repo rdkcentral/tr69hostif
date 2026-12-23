@@ -200,7 +200,8 @@ static void parodus_receive_wait()
                 res_wrp_msg->u.req.transaction_uuid = strdup(wrp_msg->u.req.transaction_uuid);
 
             contentType = (char *)malloc(sizeof(char)*(strlen(CONTENT_TYPE_JSON)+1));
-            strncpy(contentType,CONTENT_TYPE_JSON,strlen(CONTENT_TYPE_JSON)+1);
+            strncpy(contentType,CONTENT_TYPE_JSON,strlen(CONTENT_TYPE_JSON));
+            contentType[strlen(CONTENT_TYPE_JSON)] = '\0';
             res_wrp_msg->u.req.content_type = contentType;
             int sendStatus = libparodus_send(libparodus_instance, res_wrp_msg);
 
@@ -354,8 +355,10 @@ static void get_parodus_url(char *parodus_url, char *client_url)
                     if((NULL != pUrl && NULL != cUrl) && (NULL != pUrl->valuestring && NULL != pUrl->valuestring))
                     {
                         strncpy(parodus_url,pUrl->valuestring,strlen(pUrl->valuestring));
-                        strncpy(client_url,cUrl->valuestring,strlen(pUrl->valuestring));
-                        getStatus = 1;
+                        parodus_url[strlen(pUrl->valuestring)] = '\0';
+                        strncpy(client_url,cUrl->valuestring,strlen(cUrl->valuestring));
+                    client_url[strlen(cUrl->valuestring)] = '\0';
+                    getStatus = 1;
                     }
                  }
                  free(webpaCfgFile);//CID:18606 - Resource leak
