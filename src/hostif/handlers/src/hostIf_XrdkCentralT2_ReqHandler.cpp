@@ -160,8 +160,9 @@ int XRdkCentralT2::handleGetMsg(HOSTIF_MsgData_t *stMsgData)
         stMsgData->isLengthyParam = true;
         if(OK == getRbusStringParam((const char*)T2_REPORT_PROFILE_PARAM, &paramValue)) {
             if (stMsgData->isLengthyParam) {
-                int iParamLen = strlen (paramValue);
-                stMsgData->paramValueLong = (char*) malloc (iParamLen+1);
+                size_t iParamLen = strlen (paramValue);
+                const size_t paramValueLongSize = iParamLen + 1;
+                stMsgData->paramValueLong = (char*) malloc (paramValueLongSize);
                 if (NULL == stMsgData->paramValueLong) {
                     RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "[%s] [%d] memory allocation failed.\n", __FUNCTION__, __LINE__);
                     free(paramValue);  // CID:102 - Free memory allocated by getRbusStringParam
@@ -169,9 +170,9 @@ int XRdkCentralT2::handleGetMsg(HOSTIF_MsgData_t *stMsgData)
                     return ret;
                 }
                 else {
-                    memset (stMsgData->paramValueLong, '\0', iParamLen+1);
-                    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] read data size: %d\n", __FILE__, __FUNCTION__, __LINE__, iParamLen);
-                    strncpy(stMsgData->paramValueLong, paramValue, iParamLen);
+                    memset (stMsgData->paramValueLong, '\0', paramValueLongSize);
+                    RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] read data size: %zu\n", __FILE__, __FUNCTION__, __LINE__, iParamLen);
+                    memcpy(stMsgData->paramValueLong, paramValue, paramValueLongSize);
                 }
             }
             else {
