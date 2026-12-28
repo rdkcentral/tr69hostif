@@ -94,7 +94,7 @@ hostIf_STBServiceHDMI* hostIf_STBServiceHDMI::getInstance(int dev_id)
 
     if(ifHash)
     {
-        pRet = (hostIf_STBServiceHDMI *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(pDev->dev_id));
+        pRet = (hostIf_STBServiceHDMI *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -108,7 +108,7 @@ hostIf_STBServiceHDMI* hostIf_STBServiceHDMI::getInstance(int dev_id)
             std::string strVideoPort = device::Host::getInstance().getDefaultVideoPortName();
             std::string videoPortName = strVideoPort.substr(0, strVideoPort.size()-1);
             pRet = new hostIf_STBServiceHDMI(dev_id, device::Host::getInstance().getVideoOutputPort(videoPortName.append(int_to_string(dev_id-1))));
-            g_hash_table_insert(ifHash, GINT_TO_POINTER(pDev->dev_id), pRet);
+            g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
         } 
         catch (const device::IllegalArgumentException &e)
         {
