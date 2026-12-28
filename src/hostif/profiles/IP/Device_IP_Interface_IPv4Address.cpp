@@ -138,7 +138,7 @@ hostIf_IPv4Address* hostIf_IPv4Address::getInstance(int dev_id)
 
     if(ifHash)
     {
-        pRet = (hostIf_IPv4Address *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_IPv4Address *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -153,7 +153,7 @@ hostIf_IPv4Address* hostIf_IPv4Address::getInstance(int dev_id)
         {
             RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Caught exception, not able create MoCA Interface instance..\n");
         }
-        g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+        g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
     }
 
     // make sure returned instance has interface name set
