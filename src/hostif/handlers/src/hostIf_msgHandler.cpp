@@ -466,7 +466,7 @@ bool hostIf_initalize_ConfigManger()
 
             if(mgrName != HOSTIF_INVALID_Mgr) {
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"param: %s \tMgr: [%s => %d]\n", param, mgr, mgrName);
-                g_hash_table_insert(paramMgrhash, (gpointer)g_strdup(param), (gpointer)mgrName);
+                g_hash_table_insert(paramMgrhash, (gpointer)g_strdup(param), GINT_TO_POINTER(mgrName));
             } else {
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"Invalid Hostif Manager for param %s, Skipping...\n", param);
             }

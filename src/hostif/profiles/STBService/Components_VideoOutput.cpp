@@ -106,7 +106,7 @@ void hostIf_STBServiceVideoOutput::closeInstance(hostIf_STBServiceVideoOutput *p
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }
