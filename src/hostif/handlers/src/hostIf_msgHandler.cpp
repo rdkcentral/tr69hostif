@@ -667,7 +667,7 @@ bool hostIf_ConfigProperties_Init()
                         }
 #endif /* USE_STORAGESERVICE_PROFILE */
                         RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"param: %s \tMgr: [%s => %d]\n", keys[key], value, mgrName);
-                        g_hash_table_insert(paramMgrhash, (gpointer)g_strdup(keys[key]), (gpointer)mgrName);
+                        g_hash_table_insert(paramMgrhash, (gpointer)g_strdup(keys[key]), GINT_TO_POINTER(mgrName));
 
                         g_free(value);
                     }

@@ -118,7 +118,7 @@ void hostIf_STBServiceAudioInterface::closeInstance(hostIf_STBServiceAudioInterf
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }
