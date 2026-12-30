@@ -14,7 +14,8 @@ It also includes:
 
 - a data-model helper layer under `waldb/`
 - notification configuration parsing
-- an auxiliary `startParodus/` bootstrap helper used to prepare Parodus launch parameters and runtime configuration
+
+The Parodus launch bootstrap (`startParodusMain`) and its systemd `parodus.service`/`parodus_bsp.path` units have moved out of tr69hostif into the [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus) repository, built and installed by its own recipe. tr69hostif still creates the `/opt/bspcomplete.ini` and `/tmp/bspcomplete` trigger files (see `XrdkCentralComBSStore.cpp`); `start-parodus` owns watching them and launching Parodus.
 
 ## Source Layout
 
@@ -26,12 +27,11 @@ It also includes:
 | `src/hostif/parodusClient/pal/webpa_attribute.cpp` | GET_ATTRIBUTES and SET_ATTRIBUTES translation to hostif |
 | `src/hostif/parodusClient/pal/webpa_notification.cpp` | notification source discovery and notify-list parsing |
 | `src/hostif/parodusClient/waldb/waldb.cpp` | TR-181 data-model loading, wildcard expansion, and parameter metadata lookup |
-| `src/hostif/parodusClient/startParodus/` | startup helper that prepares Parodus runtime configuration and environment |
-| `src/hostif/parodusClient/conf/webpa_cfg.json` | Parodus URL and WebPA runtime configuration |
-| `src/hostif/parodusClient/conf/notify_webpa_cfg.json` | initial notification list configuration |
-| `src/hostif/parodusClient/parodus.service` | systemd service unit for Parodus |
-| `src/hostif/parodusClient/parodus_bsp.path` | systemd path unit that triggers Parodus startup when `/tmp/bspcomplete` changes |
+| [`source/parodusStart/rdkv/conf/webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/webpa_cfg.json) (in `rdkcentral/start-parodus`) | Parodus URL and WebPA runtime configuration |
+| [`source/parodusStart/rdkv/conf/notify_webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/notify_webpa_cfg.json) (in `rdkcentral/start-parodus`) | initial notification list configuration |
 | `src/hostif/parodusClient/gtest/dm_test.cpp` | unit coverage for data-model, WebPA PAL, notification, and helper functions |
+
+The `startParodus` bootstrap binary and the `parodus.service`/`parodus_bsp.path` systemd units now live in [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus).
 
 ## Architecture
 
@@ -84,11 +84,10 @@ graph TB
 
 ## Build and Runtime Integration
 
-The module is organized as three subdirectories in [src/hostif/parodusClient/Makefile.am](src/hostif/parodusClient/Makefile.am):
+The module is organized as two subdirectories in [src/hostif/parodusClient/Makefile.am](src/hostif/parodusClient/Makefile.am):
 
 - `waldb`
 - `pal`
-- `startParodus`
 
 The Parodus client library itself is built in [src/hostif/parodusClient/pal/Makefile.am](src/hostif/parodusClient/pal/Makefile.am) as `libparodusclient.la` from:
 
@@ -277,9 +276,11 @@ It provides:
 
 ## Configuration and Service Assets
 
-### `conf/webpa_cfg.json`
+The configuration sources have moved from `src/hostif/parodusClient/conf/` to `source/parodusStart/rdkv/conf/` in [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus/tree/develop/source/parodusStart/rdkv/conf). Image packaging must continue to provide the `/etc` defaults; this source move does not change the runtime paths or `/opt` overrides used by tr69hostif.
 
-This file provides runtime defaults for:
+### `webpa_cfg.json`
+
+[`source/parodusStart/rdkv/conf/webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/webpa_cfg.json) provides runtime defaults for:
 
 - `ParodusURL`
 - `ParodusClientURL`
@@ -287,13 +288,13 @@ This file provides runtime defaults for:
 - JWT acquisition behavior
 - device network interface selection
 
-### `conf/notify_webpa_cfg.json`
+### `notify_webpa_cfg.json`
 
-This file provides the list of parameters that should have initial notification state enabled through the WebPA attribute path.
+[`source/parodusStart/rdkv/conf/notify_webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/notify_webpa_cfg.json) provides the list of parameters that should have initial notification state enabled through the WebPA attribute path.
 
-### `parodus.service` and `parodus_bsp.path`
+### Parodus service startup (moved to rdkcentral/start-parodus)
 
-These files show that Parodus is managed as a separate systemd unit. `parodus.service` now uses `After=network-up.target` and `Wants=network-up.target` for network readiness and keeps `ConditionPathExists=/opt/bspcomplete.ini` as the BSP gate. `parodus_bsp.path` watches `/tmp/bspcomplete` and triggers `parodus.service` for BSP-complete flows such as factory reset and first-boot bring-up. The service runs `startParodusMain`, which is implemented under `startParodus/`.
+Parodus is launched by a separate systemd unit owned by [rdkcentral/start-parodus](https://github.com/rdkcentral/start-parodus): `parodus.service` (`After=network-up.target`, `Wants=network-up.target`, `ConditionPathExists=/opt/bspcomplete.ini`) is triggered by `parodus_bsp.path`, which watches `/tmp/bspcomplete`. tr69hostif still creates `/opt/bspcomplete.ini` and `/tmp/bspcomplete` through `createBspCompleteFiles()` in `XrdkCentralComBSStore.cpp`. It also creates `/tmp/authservice_parodus_restart` when PartnerId changes after BSP completion, signaling that Parodus needs to restart with the updated identity. These file-based handoff signals remain unchanged.
 
 ## Threading Model
 
@@ -336,6 +337,8 @@ The unit test file [src/hostif/parodusClient/gtest/dm_test.cpp](src/hostif/parod
 - notification list parsing
 - RFC and request helper paths
 - Parodus URL handling helpers
+
+Keep the URL-loading and notification-configuration tests after moving the default JSON sources to `rdkcentral/start-parodus`. These tests exercise parsers and consumers that remain in tr69hostif: URL tests create their own `/etc/webpa_cfg.json` fixtures, and notification tests use temporary configuration files such as `/tmp/notify.conf`. They do not depend on the removed source-tree defaults. Only tests or packaging checks specifically validating the shipped default files need to follow those files to start-parodus; runtime `/etc` and `/opt` paths must not be replaced with repository source paths.
 
 When changing this module, validate:
 

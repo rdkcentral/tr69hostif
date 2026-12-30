@@ -105,8 +105,10 @@ When these plugins are absent, disabled, renamed, or version-mismatched, the aff
 | TR-181 data-model XML files | Source model fragments merged into the runtime data model |
 | `partners_defaults.json` | Partner-specific bootstrap defaults consumed by the bootstrap store |
 | `/opt/secure/RFC/` store | RFC override and bootstrap persistence area |
-| `webpa_cfg.json` | WebPA and Parodus runtime configuration |
-| `notify_webpa_cfg.json` | Initial WebPA notification subscription list |
+| [`webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/webpa_cfg.json) | WebPA and Parodus runtime configuration; source owned by `rdkcentral/start-parodus` |
+| [`notify_webpa_cfg.json`](https://github.com/rdkcentral/start-parodus/blob/develop/source/parodusStart/rdkv/conf/notify_webpa_cfg.json) | Initial WebPA notification subscription list; source owned by `rdkcentral/start-parodus` |
+
+Both configuration sources now live under `source/parodusStart/rdkv/conf/` in `rdkcentral/start-parodus`, not in tr69hostif. Image packaging must continue to provide the `/etc` defaults; runtime `/opt` overrides are unchanged.
 
 ### Feature-Scoped Internal Components
 

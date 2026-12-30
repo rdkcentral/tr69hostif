@@ -347,17 +347,6 @@ AC_ARG_ENABLE([parodus],
            ],
          [echo "Parodus support is disabled"])
 
-AC_ARG_ENABLE([support-parodus],
-    [AS_HELP_STRING([--enable-support-parodus], [Enable support parodus])],
-    [RDK_SUPPORT_PARODUS="$enableval"],
-    [RDK_SUPPORT_PARODUS=no])
-
-AM_CONDITIONAL([RDK_SUPPORT_PARODUS], [test "$RDK_SUPPORT_PARODUS" = "yes"])
-
-if test "$RDK_SUPPORT_PARODUS" = "yes"; then
-    AC_DEFINE([RDK_SUPPORT_PARODUS], [1], [Define to enable support parodus])
-fi
-
 # This enables libsoup-3 support
 AC_ARG_ENABLE([libsoup3],
 [  --enable-libsoup3    Turn on libsoup-3 support],
@@ -464,6 +453,5 @@ AC_CONFIG_FILES([src/hostif/httpserver/Makefile])
 AC_CONFIG_FILES([src/hostif/parodusClient/Makefile])
 AC_CONFIG_FILES([src/hostif/parodusClient/pal/Makefile])
 AC_CONFIG_FILES([src/hostif/parodusClient/waldb/Makefile])
-AC_CONFIG_FILES([src/hostif/parodusClient/startParodus/Makefile])
 
 AC_OUTPUT

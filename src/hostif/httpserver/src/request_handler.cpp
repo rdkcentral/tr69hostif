@@ -261,7 +261,7 @@ static bool validateParamValue(const string &paramValue, HostIf_ParamType_t data
                 || !strcmp(paramValue.c_str(), "1")
                 || !strcmp(paramValue.c_str(), "0"))
         {
-            RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF, "Valid Boolean Value\n");
+            RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF, "Valid Boolean Value\n");
         }
         else
         {
@@ -410,7 +410,7 @@ static WDMP_STATUS validateAgainstDataModel(REQ_TYPE reqType, char* paramName, c
     const char* dbParamName = paramName;
     if(!getParamInfoFromDataModel(getDataModelHandle(), dbParamName, &dmParam))
     {
-        RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"Invalid parameter name %s: doesn't exist in data-model\n", paramName);
+        RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Invalid parameter name %s: doesn't exist in data-model\n", paramName);
         return WDMP_ERR_INVALID_PARAMETER_NAME;
     }
     *bsUpdate = getBSUpdateEnum(dmParam.bsUpdate);
