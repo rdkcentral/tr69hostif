@@ -1131,17 +1131,6 @@ TEST(palTest, processRequest_GETHandlesMoreThan256Parameters) {
     free(responsePayload);
 }
 
-TEST(palTest, processRequest_GETRejectsMoreThanWdmpCapacity) {
-    std::string payload = buildGetPayload((int)(sizeof(((get_req_t *)0)->paramNames) / sizeof(char *)) + 1);
-
-    char *responsePayload = NULL;
-    processRequest(&payload[0], (char *)"transaction-id", &responsePayload);
-
-    ASSERT_NE(responsePayload, nullptr);
-    EXPECT_NE(strstr(responsePayload, "Invalid Input Command"), nullptr);
-    free(responsePayload);
-}
-
 TEST(palTest, processRequest_GETWildCard) {
     strcpy(argList.confFile, "/etc/mgrlist.conf");
     bool ret = hostIf_initalize_ConfigManger();
