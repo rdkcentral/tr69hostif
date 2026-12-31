@@ -256,7 +256,7 @@ void sendNotification(char *payload, char *source, char *destination)
     RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"destination: %s\n", destination);
     notif_wrp_msg ->u.event.dest = strdup(destination);
     contentType = (char *)malloc(sizeof(char)*(strlen(CONTENT_TYPE_JSON)+1));
-    strncpy(contentType,CONTENT_TYPE_JSON,strlen(CONTENT_TYPE_JSON)+1);
+        snprintf(contentType,strlen(CONTENT_TYPE_JSON)+1,"%s",CONTENT_TYPE_JSON);
     notif_wrp_msg->u.event.content_type = contentType;
     RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"content_type is %s\n",notif_wrp_msg->u.event.content_type);
 
