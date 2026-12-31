@@ -136,7 +136,7 @@ sed -i '$a void getCurrentTime(struct timespec *timer)\n{\n    clock_gettime(CLO
 make clean
 make
 ./src_gtest
-gcov -b -c src_gtest-hostIf_utils.gcno
+gcov -b -c ../src_gtest-hostIf_utils.gcno
 cat hostIf_utils.cpp.gcov
 echo "********************"
 
@@ -145,7 +145,7 @@ cd $TOP_DIR/src/hostif/profiles/DHCPv4/gtest
 rm dhcpv4_gtest
 make
 ./dhcpv4_gtest
-gcov -b -c dhcpv4_gtest-Device_DHCPv4_Client.gcno
+gcov -b -c ../dhcpv4_gtest-Device_DHCPv4_Client.gcno
 cat Device_DHCPv4_Client.cpp.gcov
 echo "********************"
 
@@ -154,7 +154,7 @@ cd $TOP_DIR/src/hostif/profiles/Device/gtest
 rm device_gtest
 make
 ./device_gtest
-gcov -b -c device_gtest-x_rdk_profile.gcno
+gcov -b -c ../device_gtest-x_rdk_profile.gcno
 cat x_rdk_profile.cpp.gcov
 echo "********************"
 
