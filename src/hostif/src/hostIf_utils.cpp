@@ -515,12 +515,11 @@ unsigned long get_device_manageble_time()
     return epoch_time;
 }
 
-size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string stream);
-size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string stream)
+size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string& stream);
+size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string& stream)
 {
     size_t realsize = size * nmemb;
-    string temp(static_cast<const char*>(ptr), realsize);
-    stream.append(temp);
+    stream.append(static_cast<const char*>(ptr), realsize);
     return realsize;
 }
 

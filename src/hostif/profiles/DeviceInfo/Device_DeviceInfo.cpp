@@ -247,7 +247,7 @@ hostIf_DeviceInfo* hostIf_DeviceInfo::getInstance(int dev_id)
 
     if(ifHash)
     {
-        pRet = (hostIf_DeviceInfo *)g_hash_table_lookup(ifHash,(gpointer) dev_id);
+        pRet = (hostIf_DeviceInfo *)g_hash_table_lookup(ifHash,GINT_TO_POINTER(dev_id));
     }
     else
     {
@@ -262,7 +262,7 @@ hostIf_DeviceInfo* hostIf_DeviceInfo::getInstance(int dev_id)
         {
             RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"Caught exception, not able create MoCA Interface instance..\n");
         }
-        g_hash_table_insert(ifHash, (gpointer)dev_id, pRet);
+        g_hash_table_insert(ifHash, GINT_TO_POINTER(dev_id), pRet);
     }
     return pRet;
 }
@@ -278,7 +278,7 @@ void hostIf_DeviceInfo::closeInstance(hostIf_DeviceInfo *pDev)
 {
     if(pDev)
     {
-        g_hash_table_remove(ifHash, (gconstpointer)pDev->dev_id);
+        g_hash_table_remove(ifHash, GINT_TO_POINTER(pDev->dev_id));
         delete pDev;
     }
 }
@@ -2905,12 +2905,12 @@ int hostIf_DeviceInfo::get_PartnerId_From_Script( string& current_PartnerId )
 
             return NOK;
         }
+	static constexpr char key[] = "Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId=";
         while (std::getline(bstrapFile, bsline)) 
         {
-            const std::string key = "Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId=";
             if (bsline.find(key) == 0)  // Checks if the line starts with the full key
             {
-                partnerId = bsline.substr(key.length());  // Extracts the value after the key
+                partnerId = bsline.substr(sizeof(key) - 1);  // Extracts the value after the key
                 break;
             }
         }
@@ -3363,7 +3363,8 @@ int hostIf_DeviceInfo::set_xOpsReverseSshArgs(HOSTIF_MsgData_t *stMsgData)
         }
 
         reverseSSHArgs +=  ":22 " + parsedMap["user"] + "@";
-        if (parsedMap.count("stunnelport")) {
+	const std::string stunnelKey = "stunnelport";
+        if (parsedMap.count(stunnelKey)) {
             string localPort = to_string(findLocalPortAvailable());
             if (localPort == "-1") {
                 RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s] Reserved ports are not availale... \n",__FUNCTION__);
