@@ -115,7 +115,7 @@ string XRFCStore::getRawValue(const string &key)
         ifstream ifs_rfc("/tmp/.rfcSyncDone");
         if(!ifs_rfc.is_open())
         {
-           RDK_LOG (RDK_LOG_ERROR, LOG_TR69HOSTIF, "%s: file /tmp/.rfcSyncDone doesn't exist, use default value.\n", __FUNCTION__);
+           RDK_LOG (RDK_LOG_DEBUG, LOG_TR69HOSTIF, "%s: file /tmp/.rfcSyncDone doesn't exist, use default value.\n", __FUNCTION__);
            return "";
         }
         unordered_map<string,string>::const_iterator it = m_nonpersist_dict.find(key);

@@ -406,7 +406,7 @@ void hostIf_GetReqHandler(void *arg)
         DataModelParam dmParam = {0};
         if(!getParamInfoFromDataModel(getDataModelHandle(), stMsgData->paramName, &dmParam))
         {
-            RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s: Invalid parameter name %s: doesn't exist in data-model\n", __FUNCTION__, stMsgData->paramName);
+            RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"%s: Invalid parameter name %s: doesn't exist in data-model\n", __FUNCTION__, stMsgData->paramName);
         }
         stMsgData->bsUpdate = getBSUpdateEnum(dmParam.bsUpdate);
         if(dmParam.objectName)
