@@ -537,12 +537,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SerialNumber(HOSTIF_MsgData_t * stM
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
-                if(bCalledSerialNumber && pChanged && strncmp(stMsgData->paramValue,backupSerialNumber,_BUF_LEN_16 ))
+                if(bCalledSerialNumber && pChanged && strncmp(stMsgData->paramValue,backupSerialNumber,sizeof(backupSerialNumber) - 1))
                 {
                     *pChanged =  true;
                 }
                 bCalledSerialNumber = true;
-                strncpy(backupSerialNumber,stMsgData->paramValue,_BUF_LEN_16 );
+                snprintf(backupSerialNumber, sizeof(backupSerialNumber), "%s", stMsgData->paramValue);
                 ret = OK;
             }
             else {
@@ -667,7 +667,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_SoftwareVersion(HOSTIF_MsgData_t * 
         bCalledSoftwareVersion = true;
         strncpy(backupSoftwareVersion,version,_BUF_LEN_16 );
         stMsgData->paramLen = strlen(version);
-        strncpy(stMsgData->paramValue,version, stMsgData->paramLen);
+        rc = strcpy_s(stMsgData->paramValue, sizeof(stMsgData->paramValue), version);
+        if(rc != EOK)
+        {
+            ERR_CHK(rc);
+            return NOK;
+        }
         stMsgData->paramtype = hostIf_StringType;
     }
     catch (const std::exception &e) {
@@ -759,12 +764,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_Manufacturer(HOSTIF_MsgData_t * stM
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
-                if(bCalledManufacturer && pChanged && strncmp(stMsgData->paramValue,backupManufacturer,_BUF_LEN_16 ))
+                if(bCalledManufacturer && pChanged && strncmp(stMsgData->paramValue,backupManufacturer,sizeof(backupManufacturer) - 1))
                 {
                     *pChanged =  true;
                 }
                 bCalledManufacturer = true;
-                strncpy(backupManufacturer,stMsgData->paramValue,_BUF_LEN_16 );
+                snprintf(backupManufacturer, sizeof(backupManufacturer), "%s", stMsgData->paramValue);
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] paramValue: %s param.pBuffer: %s \n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramValue, param.buffer);
                 ret = OK;
             }
@@ -851,12 +856,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ManufacturerOUI(HOSTIF_MsgData_t * 
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
 #endif
-                if(bCalledManufacturerOUI && pChanged && strncmp(stMsgData->paramValue,backupManufacturerOUI,_BUF_LEN_16 ))
+                if(bCalledManufacturerOUI && pChanged && strncmp(stMsgData->paramValue,backupManufacturerOUI,sizeof(backupManufacturerOUI) - 1))
                 {
                     *pChanged =  true;
                 }
                 bCalledManufacturerOUI = true;
-                strncpy(backupManufacturerOUI,stMsgData->paramValue,_BUF_LEN_16 );
+                snprintf(backupManufacturerOUI, sizeof(backupManufacturerOUI), "%s", stMsgData->paramValue);
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] paramValue: %s param.pBuffer: %s \n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramValue, param.buffer);
                 ret = OK;
             }
@@ -914,12 +919,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_ModelName(HOSTIF_MsgData_t * stMsgD
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
-                if(bCalledModelName && pChanged && strncmp(stMsgData->paramValue,backupModelName,_BUF_LEN_16 ))
+                if(bCalledModelName && pChanged && strncmp(stMsgData->paramValue,backupModelName,sizeof(backupModelName) - 1))
                 {
                     *pChanged =  true;
                 }
                 bCalledModelName = true;
-                strncpy(backupModelName,stMsgData->paramValue,_BUF_LEN_16 );
+                snprintf(backupModelName, sizeof(backupModelName), "%s", stMsgData->paramValue);
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] paramValue: %s param.pBuffer: %s \n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramValue, param.buffer);
                 ret = OK;
             }
@@ -1093,12 +1098,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_HardwareVersion(HOSTIF_MsgData_t * 
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
                 stMsgData->paramLen = param.bufLen;
-                if(bCalledHardwareVersion && pChanged && strncmp(stMsgData->paramValue,backupHardwareVersion,_BUF_LEN_16 ))
+                if(bCalledHardwareVersion && pChanged && strncmp(stMsgData->paramValue,backupHardwareVersion,sizeof(backupHardwareVersion) - 1))
                 {
                     *pChanged =  true;
                 }
                 bCalledHardwareVersion = true;
-                strncpy(backupHardwareVersion,stMsgData->paramValue,_BUF_LEN_16 );
+                snprintf(backupHardwareVersion, sizeof(backupHardwareVersion), "%s", stMsgData->paramValue);
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] paramValue: %s param.pBuffer: %s \n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramValue, param.buffer);
                 ret = OK;
             }
@@ -1176,12 +1181,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_AdditionalSoftwareVersion(HOSTIF_Ms
             if(strlen(param.buffer) != 0 && param.bufLen != 0) {
                 strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                 stMsgData->paramValue[param.bufLen+1] = '\0';
-                if(bCalledAdditionalSoftwareVersion && pChanged && strncmp(stMsgData->paramValue,backupAdditionalSoftwareVersion,_BUF_LEN_16 ))
+                if(bCalledAdditionalSoftwareVersion && pChanged && strncmp(stMsgData->paramValue,backupAdditionalSoftwareVersion,sizeof(backupAdditionalSoftwareVersion) - 1))
                 {
                     *pChanged =  true;
                 }
                 bCalledAdditionalSoftwareVersion = true;
-                strncpy(backupAdditionalSoftwareVersion,stMsgData->paramValue,_BUF_LEN_16 );
+                snprintf(backupAdditionalSoftwareVersion, sizeof(backupAdditionalSoftwareVersion), "%s", stMsgData->paramValue);
 
                 stMsgData->paramLen = param.bufLen;
                 RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s:%s:%d] paramValue: %s param.pBuffer: %s \n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramValue, param.buffer);
@@ -1309,6 +1314,7 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_FirstUseDate(HOSTIF_MsgData_t * stM
     struct tm *tm;
     char buffer [36] = {'\0'};
     char timeZoneTmp[7] = {'\0'};
+    errno_t rc = -1;
 
     if (0 > stat(NTP_FILE_NAME, &st))
     {
@@ -1323,7 +1329,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_FirstUseDate(HOSTIF_MsgData_t * stM
 
     stMsgData->paramtype = hostIf_StringType;
     stMsgData->paramLen = strlen(buffer);
-    strncpy(stMsgData->paramValue, buffer, stMsgData->paramLen +1);
+    rc = strcpy_s(stMsgData->paramValue, sizeof(stMsgData->paramValue), buffer);
+    if(rc != EOK)
+    {
+        ERR_CHK(rc);
+        return NOK;
+    }
     return OK;
 }
 
@@ -1361,12 +1372,12 @@ int hostIf_DeviceInfo::get_Device_DeviceInfo_X_COMCAST_COM_STB_MAC(HOSTIF_MsgDat
                     strncpy((char *)stMsgData->paramValue, param.buffer, param.bufLen);
                     stMsgData->paramValue[param.bufLen+1] = '\0';
                     stMsgData->paramLen = param.bufLen;
-                    if(bCalledDeviceMAC && pChanged && strncmp(stMsgData->paramValue,backupDeviceMAC,_BUF_LEN_32 ))
+                    if(bCalledDeviceMAC && pChanged && strncmp(stMsgData->paramValue,backupDeviceMAC,sizeof(backupDeviceMAC) - 1))
                     {
                         *pChanged =  true;
                     }
                     bCalledDeviceMAC = true;
-                    strncpy(backupDeviceMAC,stMsgData->paramValue,_BUF_LEN_32 );
+                    snprintf(backupDeviceMAC, sizeof(backupDeviceMAC), "%s", stMsgData->paramValue);
                     memset(stbMacCache, '\0', TR69HOSTIFMGR_MAX_PARAM_LEN );
                     strncpy(stbMacCache, param.buffer, param.bufLen);
                     stMsgData->paramtype = hostIf_StringType;
@@ -1495,14 +1506,14 @@ string hostIf_DeviceInfo::getEstbIp()
 
         for (ifa = ifAddrStr; ifa != NULL; ifa = ifa->ifa_next)
         {
+            if (ifa->ifa_addr == NULL) continue;
+
             RDK_LOG(RDK_LOG_DEBUG, LOG_TR69HOSTIF,"[%s():%d] if name : %s; family : %d %s \n", __FUNCTION__, __LINE__,
                     ifa->ifa_name,
                     ifa ->ifa_addr->sa_family,
                     (ifa ->ifa_addr->sa_family == AF_PACKET) ? " (AF_PACKET)" :
                     (ifa ->ifa_addr->sa_family == AF_INET) ?   " (AF_INET)" :
                     (ifa ->ifa_addr->sa_family == AF_INET6) ?  " (AF_INET6)" : "" );
-
-            if (ifa->ifa_addr == NULL) continue;
 
             if (ipv6Enabled)
             {
@@ -3475,7 +3486,11 @@ int hostIf_DeviceInfo::get_ApparmorBlockListStatus(HOSTIF_MsgData_t * stMsgData)
         return 0;
     }
     else {
-        strncpy( stMsgData->paramValue,info_str,strlen(info_str)+1);
+        rc = strcpy_s(stMsgData->paramValue, sizeof(stMsgData->paramValue), info_str);
+        if(rc!=EOK)
+        {
+            ERR_CHK(rc);
+        }
     }
     return -1;
 }
@@ -4695,7 +4710,7 @@ int hostIf_DeviceInfo::get_xRDKCentralComRFCAccountId(HOSTIF_MsgData_t *stMsgDat
 int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerIssueType (HOSTIF_MsgData_t *stMsgData)
 {
     char *issueStr = NULL;
-    int len = 0;
+    size_t len = 0;
     int retVal = NOK;
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Param Value is %s \n",__FUNCTION__, stMsgData->paramValue);
@@ -4708,9 +4723,8 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerI
 	return retVal;
     }
 
-    memset(issueStr,'\0',len);
-
-    strncpy(issueStr, stMsgData->paramValue, len);
+    /* len is strlen(paramValue) + 1, so this copies the string including its NUL terminator */
+    memcpy(issueStr, stMsgData->paramValue, len);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
     rbusError_t rc = RBUS_ERROR_BUS_ERROR;
     rbusValue_t value, preValue, byVal;
@@ -4773,7 +4787,7 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerI
 int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerWebCfgData (HOSTIF_MsgData_t *stMsgData)
 {
     char *issueStr = NULL;
-    int len = 0;
+    size_t len = 0;
     int retVal = NOK;
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Entering... \n",__FUNCTION__);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Param Value is %s \n",__FUNCTION__, stMsgData->paramValue);
@@ -4786,9 +4800,8 @@ int hostIf_DeviceInfo::set_Device_DeviceInfo_X_RDKCENTRAL_COM_RDKRemoteDebuggerW
 	return retVal;
     }
 
-    memset(issueStr,'\0',len);
-
-    strncpy(issueStr, stMsgData->paramValue, len);
+    /* len is strlen(paramValue) + 1, so this copies the string including its NUL terminator */
+    memcpy(issueStr, stMsgData->paramValue, len);
     RDK_LOG(RDK_LOG_DEBUG,LOG_TR69HOSTIF,"[%s] Issue string Value is %s \n",__FUNCTION__, issueStr);
     rbusError_t rc = RBUS_ERROR_BUS_ERROR;
     rbusValue_t value, preValue, byVal;
@@ -6195,7 +6208,12 @@ int hostIf_DeviceInfo::get_X_RDK_FirmwareName(HOSTIF_MsgData_t * stMsgData)
 
         if(imagename[0] != '\0') {
             stMsgData->paramLen = strlen(imagename);
-            strncpy(stMsgData->paramValue,imagename, stMsgData->paramLen);
+            rc = strcpy_s(stMsgData->paramValue, sizeof(stMsgData->paramValue), imagename);
+            if(rc != EOK)
+            {
+                ERR_CHK(rc);
+                return NOK;
+            }
         }
         stMsgData->paramtype = hostIf_StringType;
     }

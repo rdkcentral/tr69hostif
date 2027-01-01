@@ -199,8 +199,7 @@ static void parodus_receive_wait()
             if(wrp_msg->u.req.transaction_uuid != NULL)
                 res_wrp_msg->u.req.transaction_uuid = strdup(wrp_msg->u.req.transaction_uuid);
 
-            contentType = (char *)malloc(sizeof(char)*(strlen(CONTENT_TYPE_JSON)+1));
-            strncpy(contentType,CONTENT_TYPE_JSON,strlen(CONTENT_TYPE_JSON)+1);
+            contentType = strdup(CONTENT_TYPE_JSON);
             res_wrp_msg->u.req.content_type = contentType;
             int sendStatus = libparodus_send(libparodus_instance, res_wrp_msg);
 
@@ -255,8 +254,7 @@ void sendNotification(char *payload, char *source, char *destination)
     notif_wrp_msg ->u.event.source = strdup(source);
     RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"destination: %s\n", destination);
     notif_wrp_msg ->u.event.dest = strdup(destination);
-    contentType = (char *)malloc(sizeof(char)*(strlen(CONTENT_TYPE_JSON)+1));
-    strncpy(contentType,CONTENT_TYPE_JSON,strlen(CONTENT_TYPE_JSON)+1);
+    contentType = strdup(CONTENT_TYPE_JSON);
     notif_wrp_msg->u.event.content_type = contentType;
     RDK_LOG(RDK_LOG_INFO,LOG_PARODUS_IF,"content_type is %s\n",notif_wrp_msg->u.event.content_type);
 
@@ -351,10 +349,10 @@ static void get_parodus_url(char *parodus_url, char *client_url)
 
                     pUrl = cJSON_GetObjectItem(webpa_cfg,"ParodusURL");
                     cUrl = cJSON_GetObjectItem(webpa_cfg,"ParodusClientURL");
-                    if((NULL != pUrl && NULL != cUrl) && (NULL != pUrl->valuestring && NULL != pUrl->valuestring))
+                    if((NULL != pUrl && NULL != cUrl) && (NULL != pUrl->valuestring && NULL != cUrl->valuestring))
                     {
-                        strncpy(parodus_url,pUrl->valuestring,strlen(pUrl->valuestring));
-                        strncpy(client_url,cUrl->valuestring,strlen(pUrl->valuestring));
+                        snprintf(parodus_url, URL_SIZE, "%s", pUrl->valuestring);
+                        snprintf(client_url, URL_SIZE, "%s", cUrl->valuestring);
                         getStatus = 1;
                     }
                  }
@@ -373,10 +371,8 @@ static void get_parodus_url(char *parodus_url, char *client_url)
     // Set Default value if not configured
     if(!getStatus)
     {
-        strncpy(parodus_url, PARODUS_URL, strlen(parodus_url) + 1);
-	parodus_url[strlen(parodus_url) +1] = '\0'; 
-	strncpy(client_url, PAROUDUS_CLIENT_URL, strlen(client_url) + 1);
-	client_url[strlen(client_url) + 1] = '\0';
+        snprintf(parodus_url, URL_SIZE, "%s", PARODUS_URL);
+        snprintf(client_url, URL_SIZE, "%s", PAROUDUS_CLIENT_URL);
     }
     RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Parodus URL formed = %s \n",parodus_url);
     RDK_LOG(RDK_LOG_DEBUG,LOG_PARODUS_IF,"Client URL formed = %s \n",client_url);
