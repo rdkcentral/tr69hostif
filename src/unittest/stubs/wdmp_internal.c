@@ -52,9 +52,6 @@ void parse_get_request(cJSON *request, req_struct **reqObj, PAYLOAD_TYPE type)
 	cJSON *paramArray = NULL;	
 	size_t paramCount, i;	
 	
-	(*reqObj)->u.getReq = (get_req_t *) malloc(sizeof(get_req_t));
-	memset((*reqObj)->u.getReq,0,(sizeof(get_req_t)));
-
 	(*reqObj)->reqType = GET;
 	WdmpPrint("(*reqObj)->reqType : %d\n",(*reqObj)->reqType);
 
@@ -62,6 +59,16 @@ void parse_get_request(cJSON *request, req_struct **reqObj, PAYLOAD_TYPE type)
 	paramArray = cJSON_GetObjectItem(request, "names");
 
 	paramCount = cJSON_GetArraySize(paramArray);
+	if (paramCount > sizeof(((get_req_t *)0)->paramNames) / sizeof(((get_req_t *)0)->paramNames[0]))
+	{
+		WdmpError("GET request exceeds the maximum number of parameters\n");
+		free(*reqObj);
+		*reqObj = NULL;
+		return;
+	}
+
+	(*reqObj)->u.getReq = (get_req_t *) malloc(sizeof(get_req_t));
+	memset((*reqObj)->u.getReq,0,(sizeof(get_req_t)));
 	(*reqObj)->u.getReq->paramCnt = paramCount;
 	WdmpPrint("(*reqObj)->u.getReq->paramCnt : %zu\n",(*reqObj)->u.getReq->paramCnt);
 	
