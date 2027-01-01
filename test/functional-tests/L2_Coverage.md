@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-22  
+**Generated:** 2027-01-01  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -32,7 +32,7 @@
 | Test functions (`test_*`) | 509 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 53.2% (7879 of 14823 lines) |
+| Line coverage (lcov) | 52.8% (7837 of 14835 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -136,7 +136,7 @@
 | `hostif/handlers/src/hostIf_StorageService_ReqHandler.cpp` | — | — | no data |
 | `hostif/handlers/src/hostIf_TimeClient_ReqHandler.cpp` | 45.0% (81/180) | 33.3% (3/9) | `█████████░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_XREClient_ReqHandler.cpp` | 0.0% (0/91) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_XrdkCentralT2_ReqHandler.cpp` | 0.0% (0/76) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_XrdkCentralT2_ReqHandler.cpp` | 0.0% (0/77) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_dsClient_ReqHandler.cpp` | 37.7% (72/191) | 44.4% (4/9) | `████████░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_jsonReqHandlerThread.cpp` | 10.8% (16/148) | 12.5% (2/16) | `██░░░░░░░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_msgHandler.cpp` | 54.2% (161/297) | 45.5% (5/11) | `███████████░░░░░░░░░` |
@@ -149,10 +149,10 @@
 | `hostif/httpserver/src/http_server.cpp` | 77.5% (107/138) | 66.7% (2/3) | `████████████████░░░░` |
 | `hostif/httpserver/src/request_handler.cpp` | 64.1% (288/449) | 100.0% (12/12) | `█████████████░░░░░░░` |
 | `hostif/parodusClient/gtest/dm_test.cpp` | — | — | no data |
-| `hostif/parodusClient/pal/libpd.cpp` | 24.9% (51/205) | 44.4% (4/9) | `█████░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/libpd.cpp` | 24.4% (49/201) | 44.4% (4/9) | `█████░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/mock-parodus/parodus.cpp` | — | — | no data |
 | `hostif/parodusClient/pal/webpa_adapter.cpp` | 1.3% (3/233) | 12.5% (1/8) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/85) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/88) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_notification.cpp` | 4.2% (5/118) | 25.0% (1/4) | `█░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_parameter.cpp` | 25.9% (112/432) | 60.0% (9/15) | `█████░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/waldb/waldb.cpp` | 80.9% (416/514) | 95.5% (21/22) | `████████████████░░░░` |
@@ -160,7 +160,7 @@
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
 | `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.9% (1521/2929) | 79.5% (124/156) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 50.5% (1483/2939) | 76.9% (120/156) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
 | `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
@@ -213,7 +213,7 @@
 | `hostif/src/IniFile.cpp` | 81.4% (35/43) | 83.3% (5/6) | `████████████████░░░░` |
 | `hostif/src/gtest/gtest_src.cpp` | — | — | no data |
 | `hostif/src/hostIf_main.cpp` | 52.0% (143/275) | 60.0% (6/10) | `██████████░░░░░░░░░░` |
-| `hostif/src/hostIf_utils.cpp` | 55.7% (335/601) | 75.0% (42/56) | `███████████░░░░░░░░░` |
+| `hostif/src/hostIf_utils.cpp` | 55.6% (335/603) | 75.0% (42/56) | `███████████░░░░░░░░░` |
 | `unittest/stubs/dm_stubs.cpp` | — | — | no data |
 | `unittest/stubs/ds/libprocps.cpp` | — | — | no data |
 | `unittest/stubs/file_writer.cpp` | — | — | no data |
